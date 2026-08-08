@@ -122,7 +122,7 @@ export default behavior("running behaviors in the local JS environment", [
         effect("it prints the proper line number in the invalid claim from the browser", (context) => {
           expect(context.reporter.invalidClaims, is(arrayWith([
             objectWith({
-              "message": assignedWith(satisfying([
+              "message": assignedWith<string>(satisfying([
                 stringContaining("div.doFunStuff is not a function"),
                 stringContaining(`${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:9`),
                 stringContaining("http://localhost", { times: 0 })
