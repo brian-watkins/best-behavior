@@ -1,5 +1,11 @@
 # best-behavior
 
+## 0.16.11
+
+### Patch Changes
+
+- d133104: Update dependencies
+
 ## 0.16.10
 
 ### Patch Changes
