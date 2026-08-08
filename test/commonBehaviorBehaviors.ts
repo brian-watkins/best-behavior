@@ -588,7 +588,7 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
       ]
     }),
 
-  (m) => m.pick() && example(testRunnerContext(options))
+  example(testRunnerContext(options))
     .description("when coverage is collected")
     .script({
       suppose: [
