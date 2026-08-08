@@ -16,9 +16,6 @@ export class ViteLocalServer {
       configFile: this.options.viteConfig,
       optimizeDeps: {
         entries: this.options.behaviorGlobs,
-        esbuildOptions: {
-          logLevel: "silent"
-        }
       },
       server: {
         hmr: false
