@@ -1,17 +1,15 @@
 <html>
+  <head>
+    <title>HTML For Browser Behaviors</title>
+    <script type="module" src="./badImport.ts"></script>
+  </head>
 
-<head>
-  <title>HTML For Browser Behaviors</title>
-  <script type="module" src="./badImport.ts"></script>
-</head>
+  <body>
+    <h1>Welcome to custom HTML!</h1>
+  </body>
 
-<body>
-  <h1>Welcome to custom HTML!</h1>
-</body>
-
-<script>
-console.log("hello from the web page", new Error("Something bad"))
-window.funStuff()
-</script>
-
+  <script>
+    console.log("hello from the web page", new Error("Something bad"))
+    window.funStuff()
+  </script>
 </html>

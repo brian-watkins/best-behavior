@@ -1,6 +1,5 @@
-
 const someObject = {
-  name: "weird"
+  name: "weird",
 }
 
 export default someObject

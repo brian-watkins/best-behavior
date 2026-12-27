@@ -1,5 +1,5 @@
-import type { Page } from "playwright";
-import { BehaviorBrowserWindow } from "./behaviorBrowserWindow.js";
+import type { Page } from "playwright"
+import { BehaviorBrowserWindow } from "./behaviorBrowserWindow.js"
 
 declare let window: BehaviorBrowserWindow
 

@@ -7,7 +7,7 @@ export class WorkerPool {
   private poolSize: number
 
   constructor() {
-    this.poolSize = Math.max(1, (os.availableParallelism() / 2) + 1)
+    this.poolSize = Math.max(1, os.availableParallelism() / 2 + 1)
   }
 
   async init(filename: string, workerData: any): Promise<void> {
@@ -24,7 +24,7 @@ export class WorkerPool {
   async runTask<T>(args: any): Promise<T> {
     const task = new Task(args)
 
-    const availableWorker = this.workers.find(worker => worker.isAvailableForWork)
+    const availableWorker = this.workers.find((worker) => worker.isAvailableForWork)
     if (availableWorker !== undefined) {
       availableWorker.runTask(task)
     } else {
@@ -61,7 +61,7 @@ class Task {
   private resolve: ((result: any) => void) | undefined
   private reject: ((reason: any) => void) | undefined
 
-  constructor(readonly args: any) { }
+  constructor(readonly args: any) {}
 
   resolveWith(result: any) {
     this.resolve?.(result)
@@ -86,7 +86,7 @@ class TaskWorker {
 
   constructor(filename: string, data: any) {
     this.worker = new Worker(filename, {
-      workerData: data
+      workerData: data,
     })
   }
 

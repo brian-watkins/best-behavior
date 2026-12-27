@@ -1,4 +1,4 @@
-import { V8CoverageData } from "./coverageReporter.js";
+import { V8CoverageData } from "./coverageReporter.js"
 
 export interface CoverageContext {
   recordData(data: Array<V8CoverageData>): Promise<void>

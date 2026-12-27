@@ -1,16 +1,25 @@
 import url from "node:url"
-import { BehaviorMetadata } from "../behavior/behaviorMetadata.js";
-import { Configuration, getRunOptions } from "../config/configuration.js";
-import { BehaviorValidationTaskResult, RuntimeAttributes, validationCompleted, ValidationManager, ValidationResult, ValidationTerminated } from "./index.js";
-import { addSummary, emptySummary } from "./summary.js";
-import { WorkerPool } from "./workerPool.js";
-import { applyActions } from "./bufferedOutput.js";
-
+import { BehaviorMetadata } from "../behavior/behaviorMetadata.js"
+import { Configuration, getRunOptions } from "../config/configuration.js"
+import {
+  BehaviorValidationTaskResult,
+  RuntimeAttributes,
+  validationCompleted,
+  ValidationManager,
+  ValidationResult,
+  ValidationTerminated,
+} from "./index.js"
+import { addSummary, emptySummary } from "./summary.js"
+import { WorkerPool } from "./workerPool.js"
+import { applyActions } from "./bufferedOutput.js"
 
 export class ParallelValidation implements ValidationManager {
   private pool = new WorkerPool()
 
-  constructor(private config: Configuration, private attributes: RuntimeAttributes) { }
+  constructor(
+    private config: Configuration,
+    private attributes: RuntimeAttributes,
+  ) {}
 
   async validate(behaviors: Array<BehaviorMetadata>): Promise<ValidationResult> {
     await this.config.coverageManager?.startCoverageReporter()
@@ -19,9 +28,9 @@ export class ParallelValidation implements ValidationManager {
       runOptions: getRunOptions(this.config),
       localServer: {
         host: this.attributes.localServer.host,
-        root: this.attributes.localServer.root
+        root: this.attributes.localServer.root,
       },
-      context: this.attributes.context
+      context: this.attributes.context,
     })
 
     const tasks: Array<Promise<ValidationResult>> = []
@@ -36,8 +45,7 @@ export class ParallelValidation implements ValidationManager {
 
     let summary = emptySummary()
 
-    outer:
-    for (const result of results) {
+    outer: for (const result of results) {
       switch (result.type) {
         case "completed": {
           summary = addSummary(summary, result.summary)
@@ -75,7 +83,7 @@ export class ParallelValidation implements ValidationManager {
       result = validationCompleted(emptySummary())
     }
 
-    return result 
+    return result
   }
 }
 

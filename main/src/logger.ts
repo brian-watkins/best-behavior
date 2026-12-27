@@ -1,12 +1,12 @@
-
-
 export interface Logger {
   info(line: string, source?: string): void
   error(error: Error | string, source?: string): void
 }
 
 export enum LogLevel {
-  Silent, Error, Info
+  Silent,
+  Error,
+  Info,
 }
 
 export interface ConsoleLoggerOptions {
@@ -36,14 +36,16 @@ export function consoleLogger(options: ConsoleLoggerOptions = {}): Logger {
       } else {
         console.error(error)
       }
-    }
+    },
   }
 }
 
-function lineIsIgnored(ignorePatterns: Array<RegExp> | undefined): (line: string, source: string | undefined) => boolean {
+function lineIsIgnored(
+  ignorePatterns: Array<RegExp> | undefined,
+): (line: string, source: string | undefined) => boolean {
   const patterns = ignorePatterns ?? []
   return (line, source) =>
-    patterns.some(exclusion => exclusion.test(testableLogLine(line, source)))
+    patterns.some((exclusion) => exclusion.test(testableLogLine(line, source)))
 }
 
 function testableLogLine(line: string, source: string | undefined): string {

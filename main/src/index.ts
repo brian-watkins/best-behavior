@@ -1,10 +1,23 @@
 export type {
-  Behavior, ConfigurableBehavior,
-  Example, ConfigurableExample,
-  Script, Presupposition, Action, Observation,
-  Context, ContextMap, ContextValues, ExtractContextTypes,
-  Reporter, Failure, ClaimResult, ValidClaim, InvalidClaim, SkippedClaim,
-  OrderProvider
+  Behavior,
+  ConfigurableBehavior,
+  Example,
+  ConfigurableExample,
+  Script,
+  Presupposition,
+  Action,
+  Observation,
+  Context,
+  ContextMap,
+  ContextValues,
+  ExtractContextTypes,
+  Reporter,
+  Failure,
+  ClaimResult,
+  ValidClaim,
+  InvalidClaim,
+  SkippedClaim,
+  OrderProvider,
 } from "esbehavior"
 
 export {
@@ -19,7 +32,7 @@ export {
   situation,
   procedure,
   outcome,
-  randomOrder
+  randomOrder,
 } from "esbehavior"
 
 export { globalContext } from "./globalContext.js"

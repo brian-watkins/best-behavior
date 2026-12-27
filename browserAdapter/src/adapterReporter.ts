@@ -1,26 +1,15 @@
-import { ClaimResult, Failure, Reporter, Summary } from "esbehavior";
-import type { BehaviorBrowserWindow } from "../../main/src/behavior/browser/behaviorBrowserWindow.js";
+import { ClaimResult, Failure, Reporter, Summary } from "esbehavior"
+import type { BehaviorBrowserWindow } from "../../main/src/behavior/browser/behaviorBrowserWindow.js"
 
 declare let window: BehaviorBrowserWindow
 
 // this needs to just handle stuff from the example
 export class AdapterReporter implements Reporter {
-
-  start(orderDescription: string): void {
-    
-  }
-  end(summary: Summary): void {
-    
-  }
-  terminate(error: Failure): void {
-    
-  }
-  startBehavior(description: string): void {
-    
-  }
-  endBehavior(): void {
-    
-  }
+  start(orderDescription: string): void {}
+  end(summary: Summary): void {}
+  terminate(error: Failure): void {}
+  startBehavior(description: string): void {}
+  endBehavior(): void {}
   startExample(description?: string | undefined): void {
     window.__bb_startExample(description)
   }
@@ -42,5 +31,4 @@ export class AdapterReporter implements Reporter {
   recordObservation(result: ClaimResult): void {
     window.__bb_recordObservation(result)
   }
-
 }

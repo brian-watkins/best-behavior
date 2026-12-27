@@ -1,12 +1,22 @@
-import { PlaywrightBrowserContextGenerator, PlaywrightBrowserGenerator } from "../browser/playwrightBrowser.js";
-import { Context, defaultOrder, OrderProvider, randomOrder, Reporter, StandardReporter } from "esbehavior";
-import { consoleLogger, Logger } from "../logger.js";
-import { CoverageReporter } from "../coverage/coverageReporter.js";
-import { MonocartCoverageReporter } from "../coverage.js";
-import { BrowserBehaviorOptions, OrderType, ValidationRunOptions } from "./public.js";
-import { loadConfigFile } from "./configFile.js";
-import { CoverageManager } from "../coverage/coverageManager.js";
-import { CoverageProvider } from "../coverage/coverageProvider.js";
+import {
+  PlaywrightBrowserContextGenerator,
+  PlaywrightBrowserGenerator,
+} from "../browser/playwrightBrowser.js"
+import {
+  Context,
+  defaultOrder,
+  OrderProvider,
+  randomOrder,
+  Reporter,
+  StandardReporter,
+} from "esbehavior"
+import { consoleLogger, Logger } from "../logger.js"
+import { CoverageReporter } from "../coverage/coverageReporter.js"
+import { MonocartCoverageReporter } from "../coverage.js"
+import { BrowserBehaviorOptions, OrderType, ValidationRunOptions } from "./public.js"
+import { loadConfigFile } from "./configFile.js"
+import { CoverageManager } from "../coverage/coverageManager.js"
+import { CoverageProvider } from "../coverage/coverageProvider.js"
 
 export interface Configuration {
   configFile?: string
@@ -23,7 +33,7 @@ export interface Configuration {
   viteConfig?: string
   coverageManager?: CoverageManager
   reporter: Reporter
-  orderType?: OrderType,
+  orderType?: OrderType
   orderProvider: OrderProvider
   logger: Logger
 }
@@ -50,11 +60,15 @@ export async function getConfiguration(runOptions: ValidationRunOptions): Promis
     failFast: runOptions.failFast ?? configFile?.failFast ?? false,
     showBrowser: runOptions.showBrowser ?? false,
     viteConfig: runOptions.viteConfig ?? configFile?.viteConfig,
-    coverageManager: getCoverageManager(collectCoverage, configFile?.coverageReporter, configFile?.coverageProvider),
+    coverageManager: getCoverageManager(
+      collectCoverage,
+      configFile?.coverageReporter,
+      configFile?.coverageProvider,
+    ),
     reporter: configFile?.reporter ?? defaultReporter(logger),
     orderType,
     orderProvider: getOrderProvider(orderType),
-    logger
+    logger,
   }
 }
 
@@ -70,7 +84,7 @@ export function getRunOptions(config: Configuration): ValidationRunOptions {
     viteConfig: config.viteConfig,
     showBrowser: config.showBrowser,
     orderType: config.orderType,
-    collectCoverage: config.coverageManager !== undefined
+    collectCoverage: config.coverageManager !== undefined,
   }
 }
 
@@ -80,7 +94,7 @@ function defaultReporter(logger: Logger): Reporter {
       writeLine(message) {
         logger.info(message)
       },
-    }
+    },
   })
 }
 
@@ -97,7 +111,11 @@ function getOrderProvider(orderType: OrderType | undefined): OrderProvider {
   }
 }
 
-export function getCoverageManager(collectCoverage: boolean, reporter: CoverageReporter | undefined, provider: CoverageProvider | undefined): CoverageManager | undefined {
+export function getCoverageManager(
+  collectCoverage: boolean,
+  reporter: CoverageReporter | undefined,
+  provider: CoverageProvider | undefined,
+): CoverageManager | undefined {
   if (!collectCoverage) {
     return undefined
   }
@@ -111,4 +129,3 @@ export function getCoverageManager(collectCoverage: boolean, reporter: CoverageR
 
   return manager
 }
-

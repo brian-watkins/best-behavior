@@ -5,7 +5,7 @@ import { LocalServerContext } from "../../localServer/context.js"
 export class BrowserReporter {
   private reporter: Reporter | undefined
 
-  constructor(private localServer: LocalServerContext) { }
+  constructor(private localServer: LocalServerContext) {}
 
   async decorateContext(context: BrowserContext): Promise<void> {
     await context.exposeFunction("__bb_startExample", (description: string | undefined) => {

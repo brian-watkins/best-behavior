@@ -1,4 +1,3 @@
-
-export default function() {
+export default function () {
   throw new Error("BLERG!!?!?")
 }

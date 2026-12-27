@@ -1,5 +1,5 @@
 [
-  { 
+  {
     "url": "http://localhost:5173/node_modules/somefileWithASourceMap.js",
     "scriptId": "18",
     "source": "console.log('base64, hello!');",

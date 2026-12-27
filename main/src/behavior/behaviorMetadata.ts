@@ -2,7 +2,7 @@ import { BehaviorOptions } from "esbehavior"
 
 export enum BehaviorEnvironment {
   Local = "local",
-  Browser = "browser"
+  Browser = "browser",
 }
 
 export interface BehaviorMetadata {
@@ -12,9 +12,10 @@ export interface BehaviorMetadata {
 
 export function isConfigurableBehaviorLike(potentialBehavior: any): boolean {
   try {
-    const behavior = (typeof potentialBehavior === "function") ?
-      potentialBehavior(new BehaviorOptions()) :
-      potentialBehavior
+    const behavior =
+      typeof potentialBehavior === "function"
+        ? potentialBehavior(new BehaviorOptions())
+        : potentialBehavior
 
     return Object.hasOwn(behavior, "description") && Object.hasOwn(behavior, "examples")
   } catch (err) {

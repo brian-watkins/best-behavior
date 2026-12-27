@@ -1,18 +1,37 @@
-import { ClaimResult, Context, Failure, Reporter, Summary, defaultOrder as defaultOrderProvider } from "esbehavior";
-import { defaultOrder, Logger, PlaywrightBrowserContextGenerator, PlaywrightBrowserGenerator } from "../../dist/main/run.js"
-import { CoverageReporter, V8CoverageData, CoverageContext, CoverageProvider } from "../../dist/main/coverage.js";
-import { CoverageFile, CoverageReport, CoverageResults } from "monocart-coverage-reports";
-import { run, ValidationRunResult } from "../../dist/main/runner.js";
-import { getCoverageManager } from "../../dist/main/config/configuration.js";
+import {
+  ClaimResult,
+  Context,
+  Failure,
+  Reporter,
+  Summary,
+  defaultOrder as defaultOrderProvider,
+} from "esbehavior"
+import {
+  defaultOrder,
+  Logger,
+  PlaywrightBrowserContextGenerator,
+  PlaywrightBrowserGenerator,
+} from "../../dist/main/run.js"
+import {
+  CoverageReporter,
+  V8CoverageData,
+  CoverageContext,
+  CoverageProvider,
+} from "../../dist/main/coverage.js"
+import { CoverageFile, CoverageReport, CoverageResults } from "monocart-coverage-reports"
+import { run, ValidationRunResult } from "../../dist/main/runner.js"
+import { getCoverageManager } from "../../dist/main/config/configuration.js"
 
 export interface TestRunnerOptions {
   browserGlob?: string
   browserBehaviorHTML?: string
 }
 
-export function testRunnerContext<T = undefined>(options: TestRunnerOptions = {}): Context<TestRunner<T>> {
+export function testRunnerContext<T = undefined>(
+  options: TestRunnerOptions = {},
+): Context<TestRunner<T>> {
   return {
-    init: () => new TestRunner<T>(options)
+    init: () => new TestRunner<T>(options),
   }
 }
 
@@ -34,7 +53,7 @@ export class TestRunner<T> {
   public runResult: ValidationRunResult | undefined
   public attributes!: T
 
-  constructor(private options: TestRunnerOptions) { }
+  constructor(private options: TestRunnerOptions) {}
 
   setBrowserGenerator(generator: PlaywrightBrowserGenerator) {
     this.browserGenerator = generator
@@ -89,7 +108,7 @@ export class TestRunner<T> {
       behaviorFilter: this.behaviorFilter,
       browserBehaviors: {
         globs: this.options.browserGlob ? [this.options.browserGlob] : undefined,
-        html: this.options.browserBehaviorHTML
+        html: this.options.browserBehaviorHTML,
       },
       context: this.globalContext,
       parallel: this.isParallel,
@@ -98,7 +117,11 @@ export class TestRunner<T> {
       showBrowser: false,
       viteConfig: this.viteConfig,
       reporter: this.testReporter,
-      coverageManager: getCoverageManager(this.shouldCollectCoverage, this.testCoverageReporter, this.testCoverageProvider),
+      coverageManager: getCoverageManager(
+        this.shouldCollectCoverage,
+        this.testCoverageReporter,
+        this.testCoverageProvider,
+      ),
       orderType: defaultOrder(),
       orderProvider: defaultOrderProvider(),
       logger: this.testLogger,
@@ -119,7 +142,7 @@ export class TestRunner<T> {
 }
 
 class TestReporter implements Reporter {
-  summary: Summary | undefined;
+  summary: Summary | undefined
   orderDescription: string | undefined
   output: Array<BehaviorOutput> = []
   currentBehavior: BehaviorOutput | undefined
@@ -147,7 +170,7 @@ class TestReporter implements Reporter {
   startBehavior(description: string): void {
     this.currentBehavior = {
       description,
-      examples: []
+      examples: [],
     }
   }
   endBehavior(): void {
@@ -157,7 +180,7 @@ class TestReporter implements Reporter {
   startExample(description?: string | undefined): void {
     this.currentExample = {
       description,
-      scriptLocation: ""
+      scriptLocation: "",
     }
   }
   endExample(): void {
@@ -167,9 +190,7 @@ class TestReporter implements Reporter {
   startScript(location: string): void {
     this.currentExample!.scriptLocation = location
   }
-  endScript(): void {
-
-  }
+  endScript(): void {}
   recordPresupposition(result: ClaimResult): void {
     this.recordClaim(result)
   }
@@ -183,7 +204,11 @@ class TestReporter implements Reporter {
     switch (result.type) {
       // we don't assert anything about other claims yet
       case "invalid-claim":
-        this.invalidClaims.push({ description: result.description, message: result.error.message, stack: result.error.stack })
+        this.invalidClaims.push({
+          description: result.description,
+          message: result.error.message,
+          stack: result.error.stack,
+        })
     }
   }
 }
@@ -204,7 +229,7 @@ class TestCoverageReporter implements CoverageReporter {
         } else {
           return filePath
         }
-      }
+      },
     })
   }
 
@@ -217,7 +242,7 @@ class TestCoverageReporter implements CoverageReporter {
   }
 
   coveredFile(path: string): CoverageFile | undefined {
-    return this.coverageResults?.files.find(file => file.sourcePath?.includes(path))
+    return this.coverageResults?.files.find((file) => file.sourcePath?.includes(path))
   }
 }
 
@@ -226,7 +251,7 @@ class TestCoverageProvider implements CoverageProvider {
   finishCoverageCalls: number = 0
   private coverageContext: CoverageContext | undefined
 
-  constructor(private data: Array<V8CoverageData>) { }
+  constructor(private data: Array<V8CoverageData>) {}
 
   async prepareForCoverage(coverageContext: CoverageContext): Promise<void> {
     this.beginCoverageCalls++

@@ -1,6 +1,6 @@
-import { createApp, defineEventHandler } from "h3";
+import { createApp, defineEventHandler } from "h3"
 
-export const app = createApp();
+export const app = createApp()
 
 app.use(
   "/fun.html",
@@ -9,7 +9,9 @@ app.use(
   }),
 )
 
-app.use("/", defineEventHandler(() => {
-  return "OK"
-}))
-
+app.use(
+  "/",
+  defineEventHandler(() => {
+    return "OK"
+  }),
+)

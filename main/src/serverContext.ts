@@ -1,17 +1,17 @@
-import { tokenizeArgs } from "args-tokenizer";
-import { Context } from "esbehavior";
+import { tokenizeArgs } from "args-tokenizer"
+import { Context } from "esbehavior"
 import { ChildProcess, spawn } from "node:child_process"
 import waitOn from "wait-on"
-import { consoleLogger, Logger } from "./logger.js";
+import { consoleLogger, Logger } from "./logger.js"
 
 export interface ServerContextOptions<T = undefined> {
   command: string
-  env?: Record<string, string>,
-  cwd?: string,
-  killSignal?: NodeJS.Signals,
-  resource: string,
-  timeout?: number,
-  waitOnOptions?: waitOn.WaitOnOptions,
+  env?: Record<string, string>
+  cwd?: string
+  killSignal?: NodeJS.Signals
+  resource: string
+  timeout?: number
+  waitOnOptions?: waitOn.WaitOnOptions
   logger?: Logger
   value?: T
 }
@@ -24,7 +24,7 @@ export function serverContext<T = void>(options: ServerContextOptions<T>): Conte
       serverProcess = spawn(command, args, {
         cwd: options.cwd,
         detached: true,
-        env: { ...process.env, ...options.env }
+        env: { ...process.env, ...options.env },
       })
 
       serverProcess.stdout?.on("data", (chunk) => {
@@ -42,17 +42,15 @@ export function serverContext<T = void>(options: ServerContextOptions<T>): Conte
       })
 
       await waitOn({
-        resources: [
-          options.resource
-        ],
+        resources: [options.resource],
         timeout: options.timeout,
-        ...options.waitOnOptions
+        ...options.waitOnOptions,
       })
 
       return options.value as T
     },
     teardown: async () => {
       process.kill(-serverProcess.pid!, options.killSignal)
-    }
+    },
   }
 }

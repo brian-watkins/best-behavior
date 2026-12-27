@@ -12,12 +12,12 @@ export interface GlobalContext {
 
 export function provideGlobalContext(globalContextValue: any) {
   globalThis.__best_behavior_global_context = {
-    value: globalContextValue
+    value: globalContextValue,
   }
 }
 
 export function globalContext<T>(): Context<T> {
   return {
-    init: () => globalThis.__best_behavior_global_context?.value
+    init: () => globalThis.__best_behavior_global_context?.value,
   }
 }

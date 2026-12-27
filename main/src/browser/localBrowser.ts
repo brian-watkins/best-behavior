@@ -7,11 +7,17 @@ export class LocalBrowser extends PreparedBrowser {
   private _context: BrowserContext | undefined
   private _page: Page | undefined
 
-  constructor(browser: PlaywrightBrowser, localServer: LocalServerContext, options: PreparedBrowserOptions) {
+  constructor(
+    browser: PlaywrightBrowser,
+    localServer: LocalServerContext,
+    options: PreparedBrowserOptions,
+  ) {
     super(browser, localServer, options)
   }
 
-  protected async getContext(generator?: PlaywrightBrowserContextGenerator): Promise<BrowserContext> {
+  protected async getContext(
+    generator?: PlaywrightBrowserContextGenerator,
+  ): Promise<BrowserContext> {
     const context = await super.getContext(generator)
 
     await context.addInitScript({
@@ -22,7 +28,8 @@ export class LocalBrowser extends PreparedBrowser {
         }
         return map[key]()
       };
-    ` })
+    `,
+    })
 
     return context
   }
@@ -35,10 +42,7 @@ export class LocalBrowser extends PreparedBrowser {
     this._context = await this.getContext(generator)
     const page = await this._context.newPage()
 
-    this._page = decoratePage(page, [
-      this.stopCoverageOnClose(),
-      this.betterExceptionHandling()
-    ])
+    this._page = decoratePage(page, [this.stopCoverageOnClose(), this.betterExceptionHandling()])
 
     await this._page.goto(this.localServer.urlForPath("/@best-behavior"))
 

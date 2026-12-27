@@ -1,5 +1,5 @@
-import { PluginOption, ViteDevServer, createServer } from "vite";
-import { LocalServerContext } from "./context.js";
+import { PluginOption, ViteDevServer, createServer } from "vite"
+import { LocalServerContext } from "./context.js"
 
 export interface ViteLocalServerOptions {
   viteConfig?: string
@@ -7,9 +7,9 @@ export interface ViteLocalServerOptions {
 }
 
 export class ViteLocalServer {
-  private server: ViteDevServer | undefined;
+  private server: ViteDevServer | undefined
 
-  constructor(private options: ViteLocalServerOptions = {}) { }
+  constructor(private options: ViteLocalServerOptions = {}) {}
 
   async start(): Promise<void> {
     this.server = await createServer({
@@ -18,11 +18,9 @@ export class ViteLocalServer {
         entries: this.options.behaviorGlobs,
       },
       server: {
-        hmr: false
+        hmr: false,
       },
-      plugins: [
-        defaultPagePlugin()
-      ]
+      plugins: [defaultPagePlugin()],
     })
 
     await this.server.listen()
@@ -51,13 +49,14 @@ function defaultPagePlugin(): PluginOption {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (req.originalUrl === "/@best-behavior") {
-          res.writeHead(200, { 'Content-Type':'text/html'});
-          res.end(`<!DOCTYPE html><html><head><link rel="shortcut icon" href="data:," /></head><body></body></html>`);
-        }
-        else {
+          res.writeHead(200, { "Content-Type": "text/html" })
+          res.end(
+            `<!DOCTYPE html><html><head><link rel="shortcut icon" href="data:," /></head><body></body></html>`,
+          )
+        } else {
           next()
         }
       })
-    }
+    },
   }
 }

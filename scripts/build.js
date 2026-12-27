@@ -9,18 +9,20 @@ await build({
     minify: true,
     emptyOutDir: true,
     lib: {
-      entry: [
-        "./src/behaviorAdapter.ts",
-      ],
+      entry: ["./src/behaviorAdapter.ts"],
       formats: ["esm"],
       fileName: (_, entry) => {
         return `${entry}.js`
-      }
-    }
-  }
+      },
+    },
+  },
 })
 
-const sourceMapSupport = fs.readFileSync("./node_modules/source-map-support/browser-source-map-support.js")
+const sourceMapSupport = fs.readFileSync(
+  "./node_modules/source-map-support/browser-source-map-support.js",
+)
 
-fs.writeFileSync("./dist/adapter/sourceMapSupport.cjs", sourceMapSupport + "\nsourceMapSupport.install();")
-
+fs.writeFileSync(
+  "./dist/adapter/sourceMapSupport.cjs",
+  sourceMapSupport + "\nsourceMapSupport.install();",
+)

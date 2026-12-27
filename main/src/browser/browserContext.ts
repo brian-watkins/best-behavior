@@ -1,7 +1,7 @@
-import { Page } from "playwright";
-import { PlaywrightBrowserContextGenerator } from "./playwrightBrowser.js";
-import { LocalBrowser } from "./localBrowser.js";
-import { Context } from "esbehavior";
+import { Page } from "playwright"
+import { PlaywrightBrowserContextGenerator } from "./playwrightBrowser.js"
+import { LocalBrowser } from "./localBrowser.js"
+import { Context } from "esbehavior"
 
 export interface BrowserTestInstrument {
   page: Page
@@ -12,7 +12,9 @@ export interface BrowserContextOptions {
   contextGenerator?: PlaywrightBrowserContextGenerator
 }
 
-export function browserContext(options: BrowserContextOptions = {}): Context<BrowserTestInstrument> {
+export function browserContext(
+  options: BrowserContextOptions = {},
+): Context<BrowserTestInstrument> {
   let localBrowser: LocalBrowser
 
   return {
@@ -22,7 +24,7 @@ export function browserContext(options: BrowserContextOptions = {}): Context<Bro
 
       return {
         page: localBrowser.page,
-        isVisible: localBrowser.isVisible
+        isVisible: localBrowser.isVisible,
       }
     },
     teardown: async () => {
@@ -43,11 +45,10 @@ export interface TestInstrumentContext {
 
 export function provideLocalBrowser(localBrowser: LocalBrowser) {
   globalThis.__best_behavior_instrument_context = {
-    localBrowser: localBrowser
+    localBrowser: localBrowser,
   }
 }
 
 function useLocalBrowser(): LocalBrowser {
   return globalThis.__best_behavior_instrument_context!.localBrowser
 }
-

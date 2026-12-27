@@ -1,12 +1,19 @@
-import { BehaviorMetadata } from "../behavior/behaviorMetadata.js";
-import { RuntimeAttributes, ValidationManager, ValidationResult, ValidationTerminated } from "./index.js";
-import { Validator } from "./validator.js";
-import { addSummary, emptySummary } from "./summary.js";
-import { Configuration } from "../config/configuration.js";
+import { BehaviorMetadata } from "../behavior/behaviorMetadata.js"
+import {
+  RuntimeAttributes,
+  ValidationManager,
+  ValidationResult,
+  ValidationTerminated,
+} from "./index.js"
+import { Validator } from "./validator.js"
+import { addSummary, emptySummary } from "./summary.js"
+import { Configuration } from "../config/configuration.js"
 
 export class SequentialValidation implements ValidationManager {
-
-  constructor(private config: Configuration, private attributes: RuntimeAttributes) { }
+  constructor(
+    private config: Configuration,
+    private attributes: RuntimeAttributes,
+  ) {}
 
   async validate(behaviors: Array<BehaviorMetadata>): Promise<ValidationResult> {
     const validator = new Validator(this.config, this.attributes)
@@ -17,8 +24,7 @@ export class SequentialValidation implements ValidationManager {
 
     await validator.init()
 
-    outer:
-    for (const behavior of this.config.orderProvider.order(behaviors)) {
+    outer: for (const behavior of this.config.orderProvider.order(behaviors)) {
       const result = await validator.run(behavior)
       switch (result.type) {
         case "completed": {
@@ -40,7 +46,7 @@ export class SequentialValidation implements ValidationManager {
 
     return {
       type: "completed",
-      summary
+      summary,
     }
   }
 }

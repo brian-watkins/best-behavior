@@ -2,7 +2,7 @@ export const funConstant = 17
 
 export const sadConstant = 9
 
-export function anotherUnusedFunction () {
+export function anotherUnusedFunction() {
   return "8"
 }
 

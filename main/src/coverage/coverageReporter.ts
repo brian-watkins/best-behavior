@@ -1,19 +1,19 @@
 export interface V8CoverageData {
-  url: string,
-  scriptId: string,
-  source?: string,
+  url: string
+  scriptId: string
+  source?: string
   functions: Array<FunctionCoverage>
 }
 
 export interface FunctionCoverage {
-  functionName: string,
-  isBlockCoverage: boolean,
+  functionName: string
+  isBlockCoverage: boolean
   ranges: Array<CoverageRange>
 }
 
 export interface CoverageRange {
-  count: number,
-  startOffset: number,
+  count: number
+  startOffset: number
   endOffset: number
 }
 

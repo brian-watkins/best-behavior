@@ -1,10 +1,10 @@
-import { CoverageProvider } from "./coverageProvider.js";
-import { CoverageReporter } from "./coverageReporter.js";
+import { CoverageProvider } from "./coverageProvider.js"
+import { CoverageReporter } from "./coverageReporter.js"
 
 export class CoverageManager {
   private providers: Array<CoverageProvider> = []
 
-  constructor(private reporter: CoverageReporter) { }
+  constructor(private reporter: CoverageReporter) {}
 
   async startCoverageReporter(): Promise<void> {
     await this.reporter.start()
@@ -21,7 +21,7 @@ export class CoverageManager {
   async prepareForCoverage(): Promise<void> {
     for (const provider of this.providers) {
       await provider.prepareForCoverage({
-        recordData: (data) => this.reporter.recordData(data)
+        recordData: (data) => this.reporter.recordData(data),
       })
     }
   }

@@ -1,10 +1,10 @@
 import url from "node:url"
-import { BrowserContext, Page } from "playwright";
-import { CoverageContext, CoverageProvider } from "../coverage/coverageProvider.js";
-import { Logger } from "../logger.js";
-import { V8CoverageData } from "../coverage/coverageReporter.js";
-import { PlaywrightBrowser, PlaywrightBrowserContextGenerator } from "./playwrightBrowser.js";
-import { LocalServerContext } from "../localServer/context.js";
+import { BrowserContext, Page } from "playwright"
+import { CoverageContext, CoverageProvider } from "../coverage/coverageProvider.js"
+import { Logger } from "../logger.js"
+import { V8CoverageData } from "../coverage/coverageReporter.js"
+import { PlaywrightBrowser, PlaywrightBrowserContextGenerator } from "./playwrightBrowser.js"
+import { LocalServerContext } from "../localServer/context.js"
 
 export interface PreparedBrowserOptions {
   adapterPath?: string
@@ -15,7 +15,11 @@ export class PreparedBrowser implements CoverageProvider {
   private collectingCoverage: boolean = false
   private coverageContext: CoverageContext | undefined
 
-  constructor(protected browser: PlaywrightBrowser, protected localServer: LocalServerContext, private browserOptions: PreparedBrowserOptions) { }
+  constructor(
+    protected browser: PlaywrightBrowser,
+    protected localServer: LocalServerContext,
+    private browserOptions: PreparedBrowserOptions,
+  ) {}
 
   get isVisible(): boolean {
     return this.browser.isVisible
@@ -25,7 +29,9 @@ export class PreparedBrowser implements CoverageProvider {
     this.coverageContext = coverageContext
   }
 
-  protected async getContext(generator?: PlaywrightBrowserContextGenerator): Promise<BrowserContext> {
+  protected async getContext(
+    generator?: PlaywrightBrowserContextGenerator,
+  ): Promise<BrowserContext> {
     const context = await this.browser.newBrowserContext(generator)
 
     if (this.browserOptions.adapterPath) {
@@ -46,9 +52,7 @@ export class PreparedBrowser implements CoverageProvider {
     })
     context.on("weberror", (webError) => {
       const error = webError.error()
-      const content = (error.stack === undefined || error.stack === "")
-        ? error.message
-        : error.stack
+      const content = error.stack === undefined || error.stack === "" ? error.message : error.stack
       const logLine = this.localServer.convertURLsToLocalPaths(content)
       this.browserOptions.logger.error(logLine, "Browser Error")
     })
@@ -60,7 +64,7 @@ export class PreparedBrowser implements CoverageProvider {
     if (this.coverageContext !== undefined) {
       this.collectingCoverage = true
       await page.coverage.startJSCoverage({
-        resetOnNavigation: false
+        resetOnNavigation: false,
       })
     }
   }
@@ -100,9 +104,9 @@ export class PreparedBrowser implements CoverageProvider {
             } else {
               return val
             }
-          }
+          },
         })
-      }
+      },
     }
   }
 
@@ -122,9 +126,9 @@ export class PreparedBrowser implements CoverageProvider {
             } else {
               return Reflect.get(target, prop, receiver)
             }
-          }
+          },
         })
-      }
+      },
     }
   }
 }
@@ -145,7 +149,7 @@ function errorWithCorrectedStack(localServer: LocalServerContext, error: Error):
   return {
     name: error.name,
     message: localServer.convertURLsToLocalPaths(error.message),
-    stack: localServer.convertURLsToLocalPaths(error.stack ?? "")
+    stack: localServer.convertURLsToLocalPaths(error.stack ?? ""),
   }
 }
 

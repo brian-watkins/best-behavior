@@ -3,9 +3,13 @@ import { BehaviorMetadata, isConfigurableBehaviorLike } from "../behaviorMetadat
 import { ModuleLoader } from "../../transpiler/index.js"
 import { BehaviorSyntaxError, NoDefaultExportError, NotABehaviorError } from "../behaviorError.js"
 
-export async function getLocalBehavior(moduleLoader: ModuleLoader, behaviorMetadata: BehaviorMetadata): Promise<ConfigurableBehavior> {
-  const behaviorModule: any = await moduleLoader.load(behaviorMetadata.path)
-    .catch((err) => { throw new BehaviorSyntaxError(behaviorMetadata.path, err) })
+export async function getLocalBehavior(
+  moduleLoader: ModuleLoader,
+  behaviorMetadata: BehaviorMetadata,
+): Promise<ConfigurableBehavior> {
+  const behaviorModule: any = await moduleLoader.load(behaviorMetadata.path).catch((err) => {
+    throw new BehaviorSyntaxError(behaviorMetadata.path, err)
+  })
 
   if (!Object.hasOwn(behaviorModule, "default")) {
     throw new NoDefaultExportError(behaviorMetadata.path)

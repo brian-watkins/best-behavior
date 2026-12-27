@@ -1,4 +1,4 @@
-import { ViteModuleLoader } from "./transpiler/viteTranspiler.js";
+import { ViteModuleLoader } from "./transpiler/viteTranspiler.js"
 
 const moduleLoader = new ViteModuleLoader()
 

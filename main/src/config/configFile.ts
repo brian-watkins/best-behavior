@@ -21,16 +21,17 @@ const lilconfigOptions: Options = {
     ".cjs": transpilerLoader,
     ".mjs": transpilerLoader,
     ".ts": transpilerLoader,
-    ".mts": transpilerLoader
-  }
+    ".mts": transpilerLoader,
+  },
 }
 
 const configFetcher = lilconfig("best", lilconfigOptions)
 
-export async function loadConfigFile(path: string | undefined): Promise<BestBehaviorConfig | undefined> {
-  const configResult = path !== undefined ?
-    await configFetcher.load(path) :
-    await configFetcher.search()
+export async function loadConfigFile(
+  path: string | undefined,
+): Promise<BestBehaviorConfig | undefined> {
+  const configResult =
+    path !== undefined ? await configFetcher.load(path) : await configFetcher.search()
 
   return configResult?.config?.default
 }

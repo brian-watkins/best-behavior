@@ -1,9 +1,7 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vite"
 
 export default defineConfig({
   optimizeDeps: {
-    include: [
-      "monocart-coverage-reports"
-    ]
-  }
+    include: ["monocart-coverage-reports"],
+  },
 })

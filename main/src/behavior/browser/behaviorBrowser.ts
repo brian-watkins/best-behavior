@@ -1,7 +1,11 @@
 import { BrowserContext, Page } from "playwright"
 import { PlaywrightBrowser } from "../../browser/playwrightBrowser.js"
 import { BrowserReporter } from "./browserReporter.js"
-import { decoratePage, PreparedBrowser, PreparedBrowserOptions } from "../../browser/preparedBrowser.js"
+import {
+  decoratePage,
+  PreparedBrowser,
+  PreparedBrowserOptions,
+} from "../../browser/preparedBrowser.js"
 import { RuntimeAttributes } from "../../validator/index.js"
 import { BehaviorBrowserWindow } from "./behaviorBrowserWindow.js"
 
@@ -14,7 +18,11 @@ export interface BehaviorBrowserOptions extends PreparedBrowserOptions {
 export class BehaviorBrowser extends PreparedBrowser {
   private _page: Page | undefined
 
-  constructor(browser: PlaywrightBrowser, private attributes: RuntimeAttributes, private options: BehaviorBrowserOptions) {
+  constructor(
+    browser: PlaywrightBrowser,
+    private attributes: RuntimeAttributes,
+    private options: BehaviorBrowserOptions,
+  ) {
     super(browser, attributes.localServer, options)
   }
 
@@ -39,17 +47,16 @@ export class BehaviorBrowser extends PreparedBrowser {
     await reporter.decorateContext(context)
 
     const page = await context.newPage()
-    
-    this._page = decoratePage(page, [
-      this.betterExceptionHandling()
-    ])
 
-    const homePage = this.options.homePage ?? this.attributes.localServer.urlForPath("/@best-behavior")
+    this._page = decoratePage(page, [this.betterExceptionHandling()])
+
+    const homePage =
+      this.options.homePage ?? this.attributes.localServer.urlForPath("/@best-behavior")
     await this._page.goto(homePage)
 
     this._page.evaluate((globalContextValue) => {
       window.__best_behavior_global_context = {
-        value: globalContextValue
+        value: globalContextValue,
       }
     }, this.attributes.context)
 
@@ -64,4 +71,3 @@ export class BehaviorBrowser extends PreparedBrowser {
     }
   }
 }
-

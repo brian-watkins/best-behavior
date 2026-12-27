@@ -10,6 +10,6 @@ export function addSummary(current: Summary, next: Summary): Summary {
     examples: current.examples + next.examples,
     valid: current.valid + next.valid,
     invalid: current.invalid + next.invalid,
-    skipped: current.skipped + next.skipped
+    skipped: current.skipped + next.skipped,
   }
 }

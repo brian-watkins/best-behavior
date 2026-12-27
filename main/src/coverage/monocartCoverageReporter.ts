@@ -1,5 +1,5 @@
-import MCR from "monocart-coverage-reports";
-import { CoverageReporter, V8CoverageData } from "./coverageReporter.js";
+import MCR from "monocart-coverage-reports"
+import { CoverageReporter, V8CoverageData } from "./coverageReporter.js"
 import { isMainThread } from "node:worker_threads"
 
 export class MonocartCoverageReporter implements CoverageReporter {

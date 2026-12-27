@@ -1,7 +1,10 @@
 import path from "node:path"
 
 export class LocalServerContext {
-  constructor (readonly host: string, readonly root: string) { }
+  constructor(
+    readonly host: string,
+    readonly root: string,
+  ) {}
 
   urlForPath(path: string): string {
     return new URL(path, this.host).href

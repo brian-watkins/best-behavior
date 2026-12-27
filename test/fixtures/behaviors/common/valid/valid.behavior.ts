@@ -1,6 +1,6 @@
-import { behavior, effect, example } from "esbehavior";
+import { behavior, effect, example } from "esbehavior"
 import { equalTo, expect, is } from "great-expectations"
-import { addStuff } from "../../../src/addStuff.js";
+import { addStuff } from "../../../src/addStuff.js"
 
 // here are some comments
 
@@ -9,15 +9,14 @@ function unused(someArg: string) {
 }
 
 export default behavior("Behavior 1", [
-
   example()
     .description("first")
     .script({
       observe: [
         effect("this exercises some code", () => {
           expect(addStuff(7, 5), is(29))
-        })
-      ]
+        }),
+      ],
     }),
 
   example()
@@ -26,8 +25,7 @@ export default behavior("Behavior 1", [
       observe: [
         effect("it does something else", () => {
           expect(6, is(equalTo(6)))
-        })
-      ]
-    })
-
+        }),
+      ],
+    }),
 ])

@@ -7,7 +7,7 @@ import { getSourceMappingURLComment, getSourceURLComment, SourceMap } from "../s
 
 interface ViteLoaderData {
   viteConfig?: string
-  behaviorGlobs?: Array<string>,
+  behaviorGlobs?: Array<string>
   port: MessagePort
 }
 
@@ -43,7 +43,7 @@ export async function initialize(data: ViteLoaderData) {
   await initializeServer({})
 }
 
-async function initializeServer(data: { viteConfig?: string, behaviorGlobs?: Array<string> }) {
+async function initializeServer(data: { viteConfig?: string; behaviorGlobs?: Array<string> }) {
   updateGeneration()
 
   await viteDevServer?.close()
@@ -51,19 +51,23 @@ async function initializeServer(data: { viteConfig?: string, behaviorGlobs?: Arr
   viteDevServer = await createServer({
     configFile: data.viteConfig,
     optimizeDeps: {
-      entries: data.behaviorGlobs
+      entries: data.behaviorGlobs,
     },
     dev: {
-      moduleRunnerTransform: false
+      moduleRunnerTransform: false,
     },
     server: {
       hmr: false,
-      host: false
-    }
+      host: false,
+    },
   })
 }
 
-export async function resolve(specifier: string, context: ResolveHookContext, nextResolve: NextResolver): Promise<ResolverFunctionReturnType> {
+export async function resolve(
+  specifier: string,
+  context: ResolveHookContext,
+  nextResolve: NextResolver,
+): Promise<ResolverFunctionReturnType> {
   switch (resolveType(specifier, context)) {
     case ViteLoaderResolveType.VITE:
       return await resolveViteRequest(specifier.substring(5))
@@ -80,7 +84,7 @@ export async function resolve(specifier: string, context: ResolveHookContext, ne
       const actualPath = await getRealPathForViteInternalFilePath(context.parentURL!)
       return nextResolve(specifier, {
         ...context,
-        parentURL: actualPath
+        parentURL: actualPath,
       })
 
     case ViteLoaderResolveType.BARE_IMPORT:
@@ -89,7 +93,11 @@ export async function resolve(specifier: string, context: ResolveHookContext, ne
 }
 
 enum ViteLoaderResolveType {
-  VITE, VITE_INTERNAL, TRANSITIVE_VITE, BARE_IMPORT_FROM_VITE_FS_FILE, BARE_IMPORT
+  VITE,
+  VITE_INTERNAL,
+  TRANSITIVE_VITE,
+  BARE_IMPORT_FROM_VITE_FS_FILE,
+  BARE_IMPORT,
 }
 
 function resolveType(specifier: string, context: ResolveHookContext): ViteLoaderResolveType {
@@ -101,7 +109,11 @@ function resolveType(specifier: string, context: ResolveHookContext): ViteLoader
     return ViteLoaderResolveType.VITE_INTERNAL
   }
 
-  if ((specifier.startsWith("./") || specifier.startsWith("/")) && context.parentURL !== undefined && transpiledFiles.has(context.parentURL)) {
+  if (
+    (specifier.startsWith("./") || specifier.startsWith("/")) &&
+    context.parentURL !== undefined &&
+    transpiledFiles.has(context.parentURL)
+  ) {
     return ViteLoaderResolveType.TRANSITIVE_VITE
   }
 
@@ -123,11 +135,18 @@ async function getRealPathForViteInternalFilePath(specifier: string): Promise<st
   return URL.pathToFileURL(result.file).toString()
 }
 
-async function resolveLocalImport(modulePath: string, parentModulePath: string): Promise<ResolverFunctionReturnType> {
-  const resolveId = await viteDevServer.pluginContainer.resolveId(modulePath, parentModulePath, { ssr: true })
+async function resolveLocalImport(
+  modulePath: string,
+  parentModulePath: string,
+): Promise<ResolverFunctionReturnType> {
+  const resolveId = await viteDevServer.pluginContainer.resolveId(modulePath, parentModulePath, {
+    ssr: true,
+  })
 
   if (resolveId === null) {
-    throw new Error(`Could not resolve local import via vite! Path=${modulePath}; parentModulePath=${parentModulePath}`)
+    throw new Error(
+      `Could not resolve local import via vite! Path=${modulePath}; parentModulePath=${parentModulePath}`,
+    )
   }
 
   const moduleFileURL = URL.pathToFileURL(resolveId.id).toString() + `?vt=${generation}`
@@ -137,7 +156,7 @@ async function resolveLocalImport(modulePath: string, parentModulePath: string):
   return {
     url: moduleFileURL,
     shortCircuit: true,
-    format: "vite"
+    format: "vite",
   }
 }
 
@@ -149,7 +168,7 @@ function resolveInternalViteImport(specifier: string): ResolverFunctionReturnTyp
   return {
     url: moduleURL,
     shortCircuit: true,
-    format: "vite-internal"
+    format: "vite-internal",
   }
 }
 
@@ -163,11 +182,15 @@ async function resolveViteRequest(modulePath: string): Promise<ResolverFunctionR
   return {
     url: moduleFileURL,
     shortCircuit: true,
-    format: "vite"
+    format: "vite",
   }
 }
 
-export async function load(url: string, context: LoaderHookContext, nextLoad: NextLoader): Promise<LoaderFunctionReturnType> {
+export async function load(
+  url: string,
+  context: LoaderHookContext,
+  nextLoad: NextLoader,
+): Promise<LoaderFunctionReturnType> {
   switch (context.format) {
     case "vite-internal":
       return loadViteInternal(url)
@@ -185,7 +208,7 @@ async function loadFileWithVite(url: string): Promise<LoaderFunctionReturnType> 
 
   const sourceMap = {
     ...transformResult!.map,
-    sources: [modulePath]
+    sources: [modulePath],
   } as SourceMap
 
   const source = `${transformResult?.code}
@@ -197,7 +220,7 @@ ${getSourceMappingURLComment(sourceMap)}`
   return {
     format: "module",
     source,
-    shortCircuit: true
+    shortCircuit: true,
   }
 }
 
@@ -210,7 +233,7 @@ async function loadViteInternal(url: string): Promise<LoaderFunctionReturnType> 
     format: "module",
     source: transformResult?.code,
     shortCircuit: true,
-    responseURL: url
+    responseURL: url,
   }
 }
 
@@ -221,26 +244,29 @@ type NextResolver = (
   context?: ResolveHookContext,
 ) => ResolverFunctionReturnType | Promise<ResolverFunctionReturnType>
 
-type ModuleFormat = "vite" | "vite-internal" | "builtin" | "commonjs" | "json" | "module" | "wasm";
+type ModuleFormat = "vite" | "vite-internal" | "builtin" | "commonjs" | "json" | "module" | "wasm"
 
 interface ResolverFunctionReturnType {
-  format?: ModuleFormat | null | undefined;
-  importAssertions?: ImportAssertions | undefined;
-  shortCircuit?: boolean | undefined;
-  url: string;
+  format?: ModuleFormat | null | undefined
+  importAssertions?: ImportAssertions | undefined
+  shortCircuit?: boolean | undefined
+  url: string
 }
 
 interface LoaderHookContext {
-  conditions: string[];
-  format: ModuleFormat;
-  importAssertions: ImportAssertions;
+  conditions: string[]
+  format: ModuleFormat
+  importAssertions: ImportAssertions
 }
 
-type NextLoader = (url: string, context?: LoaderHookContext) => LoaderFunctionReturnType | Promise<LoaderFunctionReturnType>
+type NextLoader = (
+  url: string,
+  context?: LoaderHookContext,
+) => LoaderFunctionReturnType | Promise<LoaderFunctionReturnType>
 
 interface LoaderFunctionReturnType {
-  format: ModuleFormat;
-  shortCircuit?: boolean | undefined;
-  source?: ModuleSource;
+  format: ModuleFormat
+  shortCircuit?: boolean | undefined
+  source?: ModuleSource
   responseURL?: string
 }

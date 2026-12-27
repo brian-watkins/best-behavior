@@ -1,4 +1,3 @@
-
 export function render(arg: string) {
   const root = document.getElementById("test-app")
   if (root) {

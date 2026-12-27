@@ -1,18 +1,23 @@
 import url from "node:url"
-import { runBehavior, ValidationStatus } from "esbehavior";
-import { BehaviorMetadata } from "../behavior/behaviorMetadata.js";
-import { PlaywrightBrowser } from "../browser/playwrightBrowser.js";
-import { ValidationRunOptions } from "../run.js";
-import { Configuration } from "../config/configuration.js";
-import { LocalBrowser } from "../browser/localBrowser.js";
-import { BehaviorBrowser } from "../behavior/browser/behaviorBrowser.js";
-import { BrowserBehaviorContext } from "../behavior/browser/browserBehavior.js";
-import { BehaviorFactory } from "../behavior/behaviorFactory.js";
-import { ViteModuleLoader, viteTranspiler } from "../transpiler/viteTranspiler.js";
-import { RuntimeAttributes, validationCompleted, ValidationResult, validationTerminated } from "./index.js";
-import { NodeCoverageProvider } from "../coverage/nodeCoverageProvider.js";
-import { provideGlobalContext } from "../globalContext.js";
-import { provideLocalBrowser } from "../browser/browserContext.js";
+import { runBehavior, ValidationStatus } from "esbehavior"
+import { BehaviorMetadata } from "../behavior/behaviorMetadata.js"
+import { PlaywrightBrowser } from "../browser/playwrightBrowser.js"
+import { ValidationRunOptions } from "../run.js"
+import { Configuration } from "../config/configuration.js"
+import { LocalBrowser } from "../browser/localBrowser.js"
+import { BehaviorBrowser } from "../behavior/browser/behaviorBrowser.js"
+import { BrowserBehaviorContext } from "../behavior/browser/browserBehavior.js"
+import { BehaviorFactory } from "../behavior/behaviorFactory.js"
+import { ViteModuleLoader, viteTranspiler } from "../transpiler/viteTranspiler.js"
+import {
+  RuntimeAttributes,
+  validationCompleted,
+  ValidationResult,
+  validationTerminated,
+} from "./index.js"
+import { NodeCoverageProvider } from "../coverage/nodeCoverageProvider.js"
+import { provideGlobalContext } from "../globalContext.js"
+import { provideLocalBrowser } from "../browser/browserContext.js"
 
 export interface ValidatorConfig extends ValidationRunOptions {
   localServerHost: string
@@ -20,30 +25,31 @@ export interface ValidatorConfig extends ValidationRunOptions {
 }
 
 export class Validator {
-  private behaviorFactory!: BehaviorFactory;
-  private playwrightBrowser!: PlaywrightBrowser;
+  private behaviorFactory!: BehaviorFactory
+  private playwrightBrowser!: PlaywrightBrowser
   private validationStatus: ValidationStatus = ValidationStatus.VALID
 
-  constructor(private config: Configuration, private attributes: RuntimeAttributes) { }
+  constructor(
+    private config: Configuration,
+    private attributes: RuntimeAttributes,
+  ) {}
 
   async init(): Promise<void> {
     await viteTranspiler.setConfig({
       viteConfig: this.config.viteConfig,
-      behaviorGlobs: this.config.behaviorGlobs
+      behaviorGlobs: this.config.behaviorGlobs,
     })
 
     this.playwrightBrowser = new PlaywrightBrowser({
       showBrowser: this.config.showBrowser,
       baseURL: this.attributes.localServer.host,
       browserGenerator: this.config.browserGenerator,
-      browserContextGenerator: this.config.browserContextGenerator
+      browserContextGenerator: this.config.browserContextGenerator,
     })
 
-    const localBrowser = new LocalBrowser(
-      this.playwrightBrowser,
-      this.attributes.localServer,
-      { logger: this.config.logger }
-    )
+    const localBrowser = new LocalBrowser(this.playwrightBrowser, this.attributes.localServer, {
+      logger: this.config.logger,
+    })
 
     provideLocalBrowser(localBrowser)
     provideGlobalContext(this.attributes.context)
@@ -51,10 +57,13 @@ export class Validator {
     const behaviorBrowser = new BehaviorBrowser(this.playwrightBrowser, this.attributes, {
       adapterPath: pathToFile("../../adapter/behaviorAdapter.js"),
       homePage: this.config.browserBehaviors?.html,
-      logger: this.config.logger
+      logger: this.config.logger,
     })
 
-    const browserBehaviorContext = new BrowserBehaviorContext(this.attributes.localServer, behaviorBrowser)
+    const browserBehaviorContext = new BrowserBehaviorContext(
+      this.attributes.localServer,
+      behaviorBrowser,
+    )
     this.behaviorFactory = new BehaviorFactory(new ViteModuleLoader(), browserBehaviorContext)
 
     this.config?.coverageManager?.addProvider(new NodeCoverageProvider(viteTranspiler))

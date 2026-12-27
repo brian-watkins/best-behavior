@@ -1,7 +1,7 @@
-import { OrderProvider, Reporter, Summary } from "esbehavior";
-import { BehaviorMetadata } from "../behavior/behaviorMetadata.js";
-import { OutputAction } from "./bufferedOutput.js";
-import { LocalServerContext } from "../localServer/context.js";
+import { OrderProvider, Reporter, Summary } from "esbehavior"
+import { BehaviorMetadata } from "../behavior/behaviorMetadata.js"
+import { OutputAction } from "./bufferedOutput.js"
+import { LocalServerContext } from "../localServer/context.js"
 
 export interface RuntimeAttributes {
   localServer: LocalServerContext
@@ -23,7 +23,7 @@ export interface ValidationCompleted {
 export function validationCompleted(summary: Summary): ValidationCompleted {
   return {
     type: "completed",
-    summary
+    summary,
   }
 }
 
@@ -35,18 +35,17 @@ export interface ValidationTerminated {
 export function validationTerminated(err: any): ValidationTerminated {
   return {
     type: "terminated",
-    err
+    err,
   }
 }
 
 export type ValidationResult = ValidationCompleted | ValidationTerminated
-
 
 export interface ValidationManager {
   validate(behaviors: Array<BehaviorMetadata>): Promise<ValidationResult>
 }
 
 export interface BehaviorValidationTaskResult {
-  validationResult: ValidationResult,
-  outputActions: Array<OutputAction>,
+  validationResult: ValidationResult
+  outputActions: Array<OutputAction>
 }

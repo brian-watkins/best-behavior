@@ -1,9 +1,8 @@
-import { behavior, effect, example } from "esbehavior";
-import { testAppContext } from "./testAppContext.js";
-import { expect, is, resolvesTo } from "great-expectations";
+import { behavior, effect, example } from "esbehavior"
+import { testAppContext } from "./testAppContext.js"
+import { expect, is, resolvesTo } from "great-expectations"
 
 export default behavior("server", [
-
   example(testAppContext)
     .description("accessing the server")
     .script({
@@ -14,8 +13,7 @@ export default behavior("server", [
         effect("it loads the page served", async ({ browser }) => {
           await browser.page.goto("/fun.html")
           await expect(browser.page.locator("h1").innerText({ timeout: 500 }), resolvesTo("Hello!"))
-        })
-      ]
-    })
-
+        }),
+      ],
+    }),
 ])

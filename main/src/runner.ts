@@ -10,19 +10,21 @@ export enum ValidationRunResult {
   OK = "OK",
   NO_BEHAVIORS_FOUND = "NO BEHAVIORS FOUND",
   ERROR = "ERROR",
-  NOT_OK = "NOT OK"
+  NOT_OK = "NOT OK",
 }
 
 export async function run(config: Configuration): Promise<ValidationRunResult> {
   if (config.behaviorGlobs === undefined) {
     config.logger.error(bold(red("No behaviors specified!")))
-    config.logger.error("Provide a glob via the --behaviors CLI option or the behaviorGlobs property of the config file.")
+    config.logger.error(
+      "Provide a glob via the --behaviors CLI option or the behaviorGlobs property of the config file.",
+    )
     return ValidationRunResult.NO_BEHAVIORS_FOUND
   }
 
   const viteServer = new ViteLocalServer({
     viteConfig: config.viteConfig,
-    behaviorGlobs: config.behaviorGlobs
+    behaviorGlobs: config.behaviorGlobs,
   })
   await viteServer.start()
 
@@ -30,12 +32,12 @@ export async function run(config: Configuration): Promise<ValidationRunResult> {
 
   const attributes: RuntimeAttributes = {
     localServer: viteServer.getContext(),
-    context: globalContextValue
+    context: globalContextValue,
   }
 
-  const validator = config.parallel ?
-    new ParallelValidation(config, attributes) :
-    new SequentialValidation(config, attributes)
+  const validator = config.parallel
+    ? new ParallelValidation(config, attributes)
+    : new SequentialValidation(config, attributes)
 
   const result = await runBehaviors(config, validator)
 
@@ -48,7 +50,10 @@ export async function run(config: Configuration): Promise<ValidationRunResult> {
   return result
 }
 
-async function runBehaviors(config: Configuration, validator: ValidationManager): Promise<ValidationRunResult> {
+async function runBehaviors(
+  config: Configuration,
+  validator: ValidationManager,
+): Promise<ValidationRunResult> {
   const behaviorCollectionResult = await getBehaviorsMatchingPattern({
     behaviorGlobs: config.behaviorGlobs ?? [],
     behaviorFilter: config.behaviorFilter,

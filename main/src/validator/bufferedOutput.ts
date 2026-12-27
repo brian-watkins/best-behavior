@@ -1,5 +1,5 @@
-import { ClaimResult, Failure, Reporter, Summary } from "esbehavior";
-import { Logger } from "../logger.js";
+import { ClaimResult, Failure, Reporter, Summary } from "esbehavior"
+import { Logger } from "../logger.js"
 import { Writable } from "node:stream"
 
 export enum ReporterMethod {
@@ -16,13 +16,13 @@ export enum ReporterMethod {
 
 export interface ReporterAction {
   type: "reporter"
-  method: ReporterMethod,
+  method: ReporterMethod
   args?: any
 }
 
 export enum LogLevel {
   INFO,
-  ERROR
+  ERROR,
 }
 
 export interface LogAction {
@@ -31,7 +31,6 @@ export interface LogAction {
   message: string
   source?: string
 }
-
 
 export type OutputAction = ReporterAction | LogAction
 
@@ -46,7 +45,7 @@ export class BufferedOutput implements Reporter, Logger {
     this.actions.push({
       type: "reporter",
       method,
-      args
+      args,
     })
   }
 
@@ -55,7 +54,7 @@ export class BufferedOutput implements Reporter, Logger {
       type: "log",
       level,
       message,
-      source
+      source,
     })
   }
 
@@ -84,13 +83,13 @@ export class BufferedOutput implements Reporter, Logger {
           this.error(chunk.toString().trim())
           done()
         },
-      })
+      }),
     )
   }
 
-  start(_: string): void { }
-  end(_: Summary): void { }
-  terminate(_: Failure): void { }
+  start(_: string): void {}
+  end(_: Summary): void {}
+  terminate(_: Failure): void {}
 
   startBehavior(description: string): void {
     this.addReporterAction(ReporterMethod.START_BEHAVIOR, description)

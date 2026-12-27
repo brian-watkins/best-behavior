@@ -1,28 +1,28 @@
 import { Session } from "inspector"
-import { Transpiler } from "../transpiler/index.js";
-import { V8CoverageData } from "./coverageReporter.js";
-import { CoverageContext, CoverageProvider } from "./coverageProvider.js";
+import { Transpiler } from "../transpiler/index.js"
+import { V8CoverageData } from "./coverageReporter.js"
+import { CoverageContext, CoverageProvider } from "./coverageProvider.js"
 
 export class NodeCoverageProvider implements CoverageProvider {
   private _session: Session | undefined
   private coverageContext: CoverageContext | undefined
 
-  constructor(private transpiler: Transpiler) { }
+  constructor(private transpiler: Transpiler) {}
 
   async prepareForCoverage(coverageContext: CoverageContext): Promise<void> {
     this.coverageContext = coverageContext
-    await this.sendMessage('Profiler.enable');
-    await this.sendMessage('Profiler.startPreciseCoverage', {
+    await this.sendMessage("Profiler.enable")
+    await this.sendMessage("Profiler.startPreciseCoverage", {
       callCount: true,
-      detailed: true
-    });
+      detailed: true,
+    })
   }
 
   private async endCoverageSession(): Promise<Array<V8CoverageData>> {
-    const { result } = await this.sendMessage('Profiler.takePreciseCoverage');
+    const { result } = await this.sendMessage("Profiler.takePreciseCoverage")
 
-    await this.sendMessage('Profiler.stopPreciseCoverage');
-    await this.sendMessage('Profiler.disable');
+    await this.sendMessage("Profiler.stopPreciseCoverage")
+    await this.sendMessage("Profiler.disable")
     this.destroySession()
 
     return result

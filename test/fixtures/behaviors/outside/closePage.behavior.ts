@@ -1,9 +1,8 @@
-import { behavior, Context, effect, example, fact, use } from "esbehavior";
-import { browserContext, BrowserTestInstrument } from "../../../../main/src/browser.js";
-import { expect, is } from "great-expectations";
+import { behavior, Context, effect, example, fact, use } from "esbehavior"
+import { browserContext, BrowserTestInstrument } from "../../../../main/src/browser.js"
+import { expect, is } from "great-expectations"
 
 export default behavior("browserContext edge cases", [
-
   example(closeBrowserTestContext())
     .description("closing the browser at the end of the example")
     .script({
@@ -14,10 +13,9 @@ export default behavior("browserContext edge cases", [
             return module.addSomeThings(12, 5)
           })
           expect(result, is(17))
-        })
-      ]
-    })
-
+        }),
+      ],
+    }),
 ])
 
 function closeBrowserTestContext(): Context<BrowserTestInstrument> {

@@ -28,11 +28,11 @@ class Worker {
 
     const attributes: RuntimeAttributes = {
       localServer: new LocalServerContext(workerData.localServer.host, workerData.localServer.root),
-      context: workerData.context
+      context: workerData.context,
     }
 
     this.validator = new Validator(config, attributes)
-    
+
     await this.validator.init()
   }
 
@@ -70,7 +70,7 @@ parentPort?.on("message", async (message: WorkerMessage) => {
       const taskResult = await worker!.run(message.args)
       parentPort?.postMessage({
         message: "task-result",
-        taskResult
+        taskResult,
       })
       break
     }

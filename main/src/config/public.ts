@@ -1,5 +1,8 @@
 import { Context, Reporter } from "esbehavior"
-import { PlaywrightBrowserContextGenerator, PlaywrightBrowserGenerator } from "../browser/playwrightBrowser.js"
+import {
+  PlaywrightBrowserContextGenerator,
+  PlaywrightBrowserGenerator,
+} from "../browser/playwrightBrowser.js"
 import { CoverageReporter } from "../coverage.js"
 import { Logger } from "../logger.js"
 import { CoverageProvider } from "../coverage/coverageProvider.js"
@@ -17,7 +20,7 @@ export interface RandomOrder {
 export function randomOrder(seed?: string): RandomOrder {
   return {
     type: "random",
-    seed
+    seed,
   }
 }
 
@@ -27,7 +30,7 @@ export interface DefaultOrder {
 
 export function defaultOrder(): DefaultOrder {
   return {
-    type: "default"
+    type: "default",
   }
 }
 

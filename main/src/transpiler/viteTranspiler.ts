@@ -25,22 +25,28 @@ class ViteTranspiler implements Transpiler {
     register("./viteLoader.js", {
       parentURL: import.meta.url,
       data: {
-        port: ports.port2
+        port: ports.port2,
       },
-      transferList: [ports.port2]
+      transferList: [ports.port2],
     })
   }
 
   async setConfig(options: TranspilerOptions): Promise<void> {
-    await this.sendLoaderRequest({
-      type: "set-config",
-      viteConfig: options.viteConfig,
-      behaviorGlobs: options.behaviorGlobs
-    }, "vite-configured")
+    await this.sendLoaderRequest(
+      {
+        type: "set-config",
+        viteConfig: options.viteConfig,
+        behaviorGlobs: options.behaviorGlobs,
+      },
+      "vite-configured",
+    )
   }
 
   async getSource(path: string): Promise<string | undefined> {
-    const response = await this.sendLoaderRequest<SourceMessage>({ type: "get-source", path }, "source")
+    const response = await this.sendLoaderRequest<SourceMessage>(
+      { type: "get-source", path },
+      "source",
+    )
     return response.source
   }
 
@@ -48,7 +54,10 @@ class ViteTranspiler implements Transpiler {
     await this.sendLoaderRequest({ type: "shutdown" }, "shutdown-ok")
   }
 
-  private sendLoaderRequest<T extends ServerMessage>(message: LoaderMessage, responseMessageType: T["type"]): Promise<T> {
+  private sendLoaderRequest<T extends ServerMessage>(
+    message: LoaderMessage,
+    responseMessageType: T["type"],
+  ): Promise<T> {
     return new Promise((resolve) => {
       const listener = (message: T) => {
         if (message.type === responseMessageType) {

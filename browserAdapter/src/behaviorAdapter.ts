@@ -1,8 +1,19 @@
-import { BehaviorOptions, ConfigurableExample, Example, ExampleOptions, Summary, ValidationMode, defaultOrder } from "esbehavior"
+import {
+  BehaviorOptions,
+  ConfigurableExample,
+  Example,
+  ExampleOptions,
+  Summary,
+  ValidationMode,
+  defaultOrder,
+} from "esbehavior"
 import { AdapterReporter } from "./adapterReporter.js"
 import type { BehaviorBrowserWindow } from "../../main/src/behavior/browser/behaviorBrowserWindow.js"
 import { isConfigurableBehaviorLike } from "../../main/src/behavior/behaviorMetadata.js"
-import { type BehaviorData, BehaviorErrorCode } from "../../main/src/behavior/browser/behaviorData.js"
+import {
+  type BehaviorData,
+  BehaviorErrorCode,
+} from "../../main/src/behavior/browser/behaviorData.js"
 
 declare let window: BehaviorBrowserWindow
 
@@ -12,7 +23,7 @@ window.__bb_loadBehavior = async function (behaviorModuleUrl: string): Promise<B
   if (!Object.hasOwn(behaviorModule, "default")) {
     return {
       type: "error",
-      reason: BehaviorErrorCode.NO_DEFAULT_EXPORT
+      reason: BehaviorErrorCode.NO_DEFAULT_EXPORT,
     }
   }
 
@@ -21,23 +32,24 @@ window.__bb_loadBehavior = async function (behaviorModuleUrl: string): Promise<B
   if (!isConfigurableBehaviorLike(configurableBehavior)) {
     return {
       type: "error",
-      reason: BehaviorErrorCode.NOT_A_BEHAVIOR
+      reason: BehaviorErrorCode.NOT_A_BEHAVIOR,
     }
   }
 
   const options = new BehaviorOptions()
-  const behavior = (typeof configurableBehavior === "function") ?
-    configurableBehavior(options) :
-    configurableBehavior
+  const behavior =
+    typeof configurableBehavior === "function"
+      ? configurableBehavior(options)
+      : configurableBehavior
 
   const configuredExamples: Array<ConfiguredExample> = behavior.examples.map(configureExample)
-  this.__bb_currentExamples = configuredExamples.map(ex => ex.example)
+  this.__bb_currentExamples = configuredExamples.map((ex) => ex.example)
 
   return {
     type: "ok",
     description: behavior.description,
-    examples: configuredExamples.map(ex => ex.mode),
-    validationMode: options.validationMode
+    examples: configuredExamples.map((ex) => ex.mode),
+    validationMode: options.validationMode,
   }
 }
 
@@ -53,13 +65,12 @@ window.__bb_skipExample = async function (id: number): Promise<Summary> {
 
 function configureExample(configurableExample: ConfigurableExample): ConfiguredExample {
   const options = new ExampleOptions()
-  const example = (typeof configurableExample === "function") ?
-    configurableExample(options) :
-    configurableExample
+  const example =
+    typeof configurableExample === "function" ? configurableExample(options) : configurableExample
 
   return {
     example,
-    mode: options.validationMode
+    mode: options.validationMode,
   }
 }
 

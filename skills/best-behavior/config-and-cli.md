@@ -1,6 +1,9 @@
 # Config and CLI
 
-The `best` CLI is the normal entry point. The config file (`best.config.{js,cjs,mjs,ts,mts}`) sets defaults and provides hooks for customization — custom reporters, loggers, order providers, global context, Playwright tweaks. The JS API (`validateBehaviors` from `best-behavior/run`) does the same thing programmatically.
+The `best` CLI is the normal entry point. The config file (`best.config.{js,cjs,mjs,ts,mts}`) sets
+defaults and provides hooks for customization — custom reporters, loggers, order providers, global
+context, Playwright tweaks. The JS API (`validateBehaviors` from `best-behavior/run`) does the same
+thing programmatically.
 
 ## CLI
 
@@ -20,9 +23,11 @@ Options:
   --viteConfig     path to vite config, relative to working dir
 ```
 
-**Quote your globs.** `'./behaviors/**/*.behavior.ts'` — otherwise the shell may expand them and pass you something unexpected.
+**Quote your globs.** `'./behaviors/**/*.behavior.ts'` — otherwise the shell may expand them and
+pass you something unexpected.
 
-`--parallel` runs `(availableParallelism() / 2) + 1` workers. Under parallel execution `--failFast` is silently ignored.
+`--parallel` runs `(availableParallelism() / 2) + 1` workers. Under parallel execution `--failFast`
+is silently ignored.
 
 ## Config file
 
@@ -31,7 +36,7 @@ Options:
 import { defineConfig } from "best-behavior/run"
 
 export default defineConfig({
-  behaviorGlobs: ["./behaviors/**/*.behavior.ts"]
+  behaviorGlobs: ["./behaviors/**/*.behavior.ts"],
 })
 ```
 
@@ -54,11 +59,12 @@ interface BestBehaviorConfig {
   logger?: Logger
 }
 
-type PlaywrightBrowserGenerator =
-  (showBrowser: boolean) => Promise<Browser>
+type PlaywrightBrowserGenerator = (showBrowser: boolean) => Promise<Browser>
 
-type PlaywrightBrowserContextGenerator =
-  (browser: Browser, localServerURL?: string) => Promise<BrowserContext>
+type PlaywrightBrowserContextGenerator = (
+  browser: Browser,
+  localServerURL?: string,
+) => Promise<BrowserContext>
 
 interface BrowserBehaviorOptions {
   globs?: Array<string>
@@ -75,7 +81,7 @@ import { firefox } from "playwright"
 import { defineConfig } from "best-behavior/run"
 
 export default defineConfig({
-  browser: (showBrowser) => firefox.launch({ headless: !showBrowser })
+  browser: (showBrowser) => firefox.launch({ headless: !showBrowser }),
 })
 ```
 
@@ -86,19 +92,21 @@ Defaults to Chromium. Returning a different browser lets you test against Firefo
 This sets the default `BrowserContext` for all `browserContext()` contexts in your examples:
 
 ```ts
-browserContext: async (browser, localServerURL) => browser.newContext({
-  baseURL: localServerURL,
-  viewport: { width: 1024, height: 768 },
-  locale: "en-US",
-  storageState: "./auth-state.json"
-})
+browserContext: async (browser, localServerURL) =>
+  browser.newContext({
+    baseURL: localServerURL,
+    viewport: { width: 1024, height: 768 },
+    locale: "en-US",
+    storageState: "./auth-state.json",
+  })
 ```
 
 Individual examples can still override by passing `contextGenerator` to `browserContext({...})`.
 
 ### Global context
 
-Used for setup/teardown spanning the whole run. See `end-to-end-testing.md` for a complete example. The contract:
+Used for setup/teardown spanning the whole run. See `end-to-end-testing.md` for a complete example.
+The contract:
 
 ```ts
 context?: Context<T>
@@ -111,7 +119,8 @@ context?: Context<T>
 
 ## OrderType
 
-By default, behaviors, examples, and effects run in random order. The default reporter prints the seed; use `--seed <value>` to reproduce an ordering.
+By default, behaviors, examples, and effects run in random order. The default reporter prints the
+seed; use `--seed <value>` to reproduce an ordering.
 
 Override with the config:
 
@@ -119,12 +128,13 @@ Override with the config:
 import { defineConfig, randomOrder, defaultOrder } from "best-behavior/run"
 
 export default defineConfig({
-  orderType: randomOrder("my-fixed-seed")  // deterministic random
+  orderType: randomOrder("my-fixed-seed"), // deterministic random
   // or: orderType: defaultOrder()         // run in declared order
 })
 ```
 
-`defaultOrder()` is useful temporarily for debugging flaky tests — but fighting randomness generally means an example is depending on state it shouldn't. Fix the isolation, then remove the override.
+`defaultOrder()` is useful temporarily for debugging flaky tests — but fighting randomness generally
+means an example is depending on state it shouldn't. Fix the isolation, then remove the override.
 
 ## Custom Reporter
 
@@ -170,20 +180,22 @@ interface Logger {
 }
 ```
 
-Best-behavior uses the logger for framework messages, test output (e.g., browser `console.log`), and errors. The default writes to console. Use `consoleLogger` to filter noise:
+Best-behavior uses the logger for framework messages, test output (e.g., browser `console.log`), and
+errors. The default writes to console. Use `consoleLogger` to filter noise:
 
 ```ts
 import { consoleLogger, LogLevel } from "best-behavior/run"
 
 export default defineConfig({
   logger: consoleLogger({
-    level: LogLevel.Error,                      // only errors
-    ignore: [/Fast Refresh/, /React DevTools/]  // regex patterns
-  })
+    level: LogLevel.Error, // only errors
+    ignore: [/Fast Refresh/, /React DevTools/], // regex patterns
+  }),
 })
 ```
 
-Messages matching any `ignore` pattern are dropped. Use this liberally for E2E tests where the browser prints framework debug chatter on every page load.
+Messages matching any `ignore` pattern are dropped. Use this liberally for E2E tests where the
+browser prints framework debug chatter on every page load.
 
 ## The JS API
 
@@ -204,16 +216,16 @@ if (result !== ValidationRunResult.OK) process.exit(1)
 
 ```ts
 enum ValidationRunResult {
-  OK,                   // all behaviors valid
+  OK, // all behaviors valid
   NO_BEHAVIORS_FOUND,
-  ERROR,                // framework-level error (e.g., init failed)
-  NOT_OK                // some behavior invalid or skipped
+  ERROR, // framework-level error (e.g., init failed)
+  NOT_OK, // some behavior invalid or skipped
 }
 
 interface ValidationRunOptions {
   configFile?: string
   behaviorGlobs?: Array<string>
-  behaviorFilter?: string            // regex to filter behavior file paths
+  behaviorFilter?: string // regex to filter behavior file paths
   browserBehaviors?: BrowserBehaviorOptions
   parallel?: boolean
   failFast?: boolean
@@ -225,12 +237,20 @@ interface ValidationRunOptions {
 }
 ```
 
-Note `behaviorFilter` (a regex string) is only on the JS API — handy for programmatically narrowing to a subset.
+Note `behaviorFilter` (a regex string) is only on the JS API — handy for programmatically narrowing
+to a subset.
 
 ## Gotchas
 
-- **`pick` without `--picked` runs everything.** `(m) => m.pick() && example(...)` does nothing unless the CLI flag or `runPickedOnly: true` is set.
-- **Skipping anything fails the run.** If any example/behavior is skipped (by `skip`, by `pick` filter, or by a failed fact stopping evaluation), the run exits non-zero. This is intentional — a spec with skipped sections isn't satisfied.
-- **`failFast` vs `--parallel`.** Mutually exclusive semantics; `failFast` is silently ignored under parallel.
-- **Config file formats.** Both ESM and CJS are supported (`.ts`, `.mts`, `.js`, `.mjs`, `.cjs`). If using TypeScript configs, your Node/TS setup must support loading them.
-- **Custom reporter + parallel.** The reporter's methods may be called from multiple worker threads. Don't share mutable state between threads in a custom reporter unless you're using `worker_threads` properly.
+- **`pick` without `--picked` runs everything.** `(m) => m.pick() && example(...)` does nothing
+  unless the CLI flag or `runPickedOnly: true` is set.
+- **Skipping anything fails the run.** If any example/behavior is skipped (by `skip`, by `pick`
+  filter, or by a failed fact stopping evaluation), the run exits non-zero. This is intentional — a
+  spec with skipped sections isn't satisfied.
+- **`failFast` vs `--parallel`.** Mutually exclusive semantics; `failFast` is silently ignored under
+  parallel.
+- **Config file formats.** Both ESM and CJS are supported (`.ts`, `.mts`, `.js`, `.mjs`, `.cjs`). If
+  using TypeScript configs, your Node/TS setup must support loading them.
+- **Custom reporter + parallel.** The reporter's methods may be called from multiple worker threads.
+  Don't share mutable state between threads in a custom reporter unless you're using
+  `worker_threads` properly.
