@@ -367,18 +367,18 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             is(
               arrayWith([
                 expectedExampleScripts([
-                  ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:12:6"],
+                  ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:11:6"],
                   [
                     "fourth",
-                    "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:22:6",
+                    "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:21:6",
                   ],
-                  ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:32:6"],
-                  ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:42:6"],
+                  ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:31:6"],
+                  ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:41:6"],
                 ]),
                 expectedExampleScripts([
-                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:8:6"],
-                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:18:6"],
-                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:28:6"],
+                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
+                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
+                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
                 ]),
               ]),
             ),

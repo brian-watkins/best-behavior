@@ -65,18 +65,18 @@ export default behavior("running behaviors in the browser environment", [
             is(
               arrayWith([
                 expectedExampleScripts([
-                  ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:12:6"],
+                  ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:11:6"],
                   [
                     "fourth",
-                    "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:22:6",
+                    "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:21:6",
                   ],
-                  ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:32:6"],
-                  ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:42:6"],
+                  ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:31:6"],
+                  ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:41:6"],
                 ]),
                 expectedExampleScripts([
-                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:8:6"],
-                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:18:6"],
-                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:28:6"],
+                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
+                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
+                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
                 ]),
               ]),
             ),
@@ -89,15 +89,15 @@ export default behavior("running behaviors in the browser environment", [
               arrayWith([
                 expectedClaim(
                   "it also fails",
-                  "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:25:11",
+                  "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:24:11",
                 ),
                 expectedClaim(
                   "this is fun",
-                  "./test/fixtures/behaviors/common/failing/failed.behavior.ts:11:11",
+                  "./test/fixtures/behaviors/common/failing/failed.behavior.ts:12:13",
                 ),
                 expectedClaim(
                   "it fails",
-                  "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:11",
+                  "./test/fixtures/behaviors/common/failing/failed.behavior.ts:24:13",
                 ),
               ]),
             ),
@@ -122,11 +122,11 @@ export default behavior("running behaviors in the browser environment", [
               arrayWith([
                 expectedClaim(
                   "this is a bad fact",
-                  "./test/fixtures/behaviors/browser/invalid/badStuff.behavior.ts:11",
+                  "./test/fixtures/behaviors/browser/invalid/badStuff.behavior.ts:10",
                 ),
                 expectedClaim(
                   "this is a bad step",
-                  "./test/fixtures/behaviors/browser/invalid/badStuff.behavior.ts:21",
+                  "./test/fixtures/behaviors/browser/invalid/badStuff.behavior.ts:20",
                 ),
               ]),
             ),
@@ -170,7 +170,7 @@ export default behavior("running behaviors in the browser environment", [
                   assignedWith(
                     satisfying([
                       stringContaining("locator.innerText: Timeout 50ms exceeded"),
-                      stringContaining("usePage.behavior.ts:39"),
+                      stringContaining("usePage.behavior.ts:46"),
                     ]),
                   ),
                 ),
@@ -272,7 +272,7 @@ export default behavior("running behaviors in the browser environment", [
                 satisfying([
                   stringContaining("Something bad"),
                   stringContaining(
-                    `${process.cwd()}/test/fixtures/behaviors/browser/html/index.html:15`,
+                    `${process.cwd()}/test/fixtures/behaviors/browser/html/index.html:14`,
                   ),
                 ]),
               ]),
@@ -287,7 +287,7 @@ export default behavior("running behaviors in the browser environment", [
                 satisfying([
                   stringContaining("window.funStuff is not a function"),
                   stringContaining(
-                    `${process.cwd()}/test/fixtures/behaviors/browser/html/index.html:16`,
+                    `${process.cwd()}/test/fixtures/behaviors/browser/html/index.html:15`,
                   ),
                 ]),
               ),

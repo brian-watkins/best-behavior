@@ -209,7 +209,7 @@ export default behavior("running behaviors in the local JS environment", [
                       satisfying([
                         stringContaining("div.doFunStuff is not a function"),
                         stringContaining(
-                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:9`,
+                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
                         ),
                         stringContaining("http://localhost", { times: 0 }),
                       ]),
@@ -217,7 +217,7 @@ export default behavior("running behaviors in the local JS environment", [
                     stack: assignedWith(
                       satisfying([
                         stringContaining(
-                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:9`,
+                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
                         ),
                         stringContaining("http://localhost", { times: 0 }),
                       ]),
