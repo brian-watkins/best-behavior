@@ -1,9 +1,9 @@
 import { validate } from "esbehavior"
-import localBehaviorBehavior from "./localBehavior.behavior.js"
-import browserBehaviorBehavior from "./browserBehavior.behavior.js"
-import loaderBehavior from "./loader.behavior.js"
-import parallelBehaviorBehavior from "./parallelBehavior.behavior.js"
-import consoleLoggerBehavior from "./consoleLogger.behavior.js"
+import localBehaviorBehavior from "./localBehavior.behavior.ts"
+import browserBehaviorBehavior from "./browserBehavior.behavior.ts"
+import loaderBehavior from "./loader.behavior.ts"
+import parallelBehaviorBehavior from "./parallelBehavior.behavior.ts"
+import consoleLoggerBehavior from "./consoleLogger.behavior.ts"
 
 const summary = await validate(
   [

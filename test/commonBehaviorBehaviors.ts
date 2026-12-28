@@ -1,5 +1,5 @@
-import { ConfigurableExample, effect, example, fact, step } from "esbehavior"
-import { TestRunnerOptions, testRunnerContext } from "./helpers/TestRunner.js"
+import { type ConfigurableExample, effect, example, fact, step } from "esbehavior"
+import { type TestRunnerOptions, testRunnerContext } from "./helpers/TestRunner.ts"
 import {
   arrayContaining,
   arrayWith,
@@ -16,7 +16,7 @@ import {
   expectedBehavior,
   expectedExampleScripts,
   fileWithCoveredLines,
-} from "./helpers/matchers.js"
+} from "./helpers/matchers.ts"
 import { ValidationRunResult } from "../dist/main/run.js"
 
 export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
@@ -313,8 +313,8 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             context.reporter.output,
             is(
               arrayWith([
-                expectedBehavior("Behavior 1", ["first", "second"]),
                 expectedBehavior("Behavior 2", ["three", "four", "five", "six"]),
+                expectedBehavior("Behavior 1", ["first", "second"]),
               ]),
             ),
           )
@@ -355,8 +355,8 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             context.reporter.output,
             is(
               arrayWith([
-                expectedBehavior("Behavior Y", ["zero", "fourth", "fifth", "sixth"]),
                 expectedBehavior("Behavior X", ["first", "second", "third"]),
+                expectedBehavior("Behavior Y", ["zero", "fourth", "fifth", "sixth"]),
               ]),
             ),
           )
@@ -367,6 +367,11 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             is(
               arrayWith([
                 expectedExampleScripts([
+                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
+                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
+                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
+                ]),
+                expectedExampleScripts([
                   ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:11:6"],
                   [
                     "fourth",
@@ -374,11 +379,6 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
                   ],
                   ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:31:6"],
                   ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:41:6"],
-                ]),
-                expectedExampleScripts([
-                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
-                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
-                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
                 ]),
               ]),
             ),
@@ -416,14 +416,14 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
       ],
       perform: [
         step("validate the behaviors", async (context) => {
-          await context.runBehaviors("**/common/failing/*.behavior.ts")
+          await context.runBehaviors("**/common/failFast/*.behavior.ts")
         }),
       ],
       observe: [
         effect("it only reports on examples up to the failed one", (context) => {
           expect(
             context.reporter.output,
-            is(arrayWith([expectedBehavior("Behavior Y", ["zero", "fourth"])])),
+            is(arrayWith([expectedBehavior("Fail Fast Behavior", ["passes", "fails"])])),
           )
         }),
         effect("it produces the correct summary", (context) => {
@@ -433,10 +433,10 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
               assignedWith(
                 equalTo({
                   behaviors: 2,
-                  examples: 7,
+                  examples: 6,
                   valid: 1,
                   invalid: 1,
-                  skipped: 5,
+                  skipped: 4,
                 }),
               ),
             ),
@@ -462,8 +462,8 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             context.reporter.output,
             is(
               arrayWith([
-                expectedBehavior("Behavior 2", ["third", "fourth"]),
                 expectedBehavior("Behavior 1", ["first", "second"]),
+                expectedBehavior("Behavior 2", ["third", "fourth"]),
               ]),
             ),
           )
@@ -504,8 +504,8 @@ export default (options: TestRunnerOptions): Array<ConfigurableExample> => [
             context.reporter.output,
             is(
               arrayWith([
-                expectedBehavior("Behavior 2", ["picked!", "fourth"]),
                 expectedBehavior("Behavior 1", ["first", "second"]),
+                expectedBehavior("Behavior 2", ["picked!", "fourth"]),
               ]),
             ),
           )

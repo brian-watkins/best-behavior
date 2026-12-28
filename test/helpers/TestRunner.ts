@@ -1,24 +1,24 @@
 import {
-  ClaimResult,
-  Context,
-  Failure,
-  Reporter,
-  Summary,
+  type ClaimResult,
+  type Context,
+  type Failure,
+  type Reporter,
+  type Summary,
   defaultOrder as defaultOrderProvider,
 } from "esbehavior"
 import {
   defaultOrder,
-  Logger,
-  PlaywrightBrowserContextGenerator,
-  PlaywrightBrowserGenerator,
+  type Logger,
+  type PlaywrightBrowserContextGenerator,
+  type PlaywrightBrowserGenerator,
 } from "../../dist/main/run.js"
 import {
-  CoverageReporter,
-  V8CoverageData,
-  CoverageContext,
-  CoverageProvider,
+  type CoverageReporter,
+  type V8CoverageData,
+  type CoverageContext,
+  type CoverageProvider,
 } from "../../dist/main/coverage.js"
-import { CoverageFile, CoverageReport, CoverageResults } from "monocart-coverage-reports"
+import { type CoverageFile, CoverageReport, type CoverageResults } from "monocart-coverage-reports"
 import { run, ValidationRunResult } from "../../dist/main/runner.js"
 import { getCoverageManager } from "../../dist/main/config/configuration.js"
 
@@ -53,7 +53,11 @@ export class TestRunner<T> {
   public runResult: ValidationRunResult | undefined
   public attributes!: T
 
-  constructor(private options: TestRunnerOptions) {}
+  private options: TestRunnerOptions
+
+  constructor(options: TestRunnerOptions) {
+    this.options = options
+  }
 
   setBrowserGenerator(generator: PlaywrightBrowserGenerator) {
     this.browserGenerator = generator
@@ -251,7 +255,11 @@ class TestCoverageProvider implements CoverageProvider {
   finishCoverageCalls: number = 0
   private coverageContext: CoverageContext | undefined
 
-  constructor(private data: Array<V8CoverageData>) {}
+  private data: Array<V8CoverageData>
+
+  constructor(data: Array<V8CoverageData>) {
+    this.data = data
+  }
 
   async prepareForCoverage(coverageContext: CoverageContext): Promise<void> {
     this.beginCoverageCalls++

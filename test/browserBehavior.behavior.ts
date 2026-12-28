@@ -1,5 +1,5 @@
 import { behavior, effect, example, fact, step } from "esbehavior"
-import { testRunnerContext } from "./helpers/TestRunner.js"
+import { testRunnerContext } from "./helpers/TestRunner.ts"
 import {
   arrayContaining,
   arrayWith,
@@ -11,8 +11,8 @@ import {
   satisfying,
   stringContaining,
 } from "great-expectations"
-import { expectedClaim, expectedExampleScripts } from "./helpers/matchers.js"
-import behaviorBehaviors from "./commonBehaviorBehaviors.js"
+import { expectedClaim, expectedExampleScripts } from "./helpers/matchers.ts"
+import behaviorBehaviors from "./commonBehaviorBehaviors.ts"
 import { firefox } from "playwright"
 
 export default behavior("running behaviors in the browser environment", [
@@ -65,6 +65,11 @@ export default behavior("running behaviors in the browser environment", [
             is(
               arrayWith([
                 expectedExampleScripts([
+                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
+                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
+                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
+                ]),
+                expectedExampleScripts([
                   ["zero", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:11:6"],
                   [
                     "fourth",
@@ -72,11 +77,6 @@ export default behavior("running behaviors in the browser environment", [
                   ],
                   ["fifth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:31:6"],
                   ["sixth", "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:41:6"],
-                ]),
-                expectedExampleScripts([
-                  ["first", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:9:8"],
-                  ["second", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:21:8"],
-                  ["third", "./test/fixtures/behaviors/common/failing/failed.behavior.ts:31:6"],
                 ]),
               ]),
             ),
@@ -88,16 +88,16 @@ export default behavior("running behaviors in the browser environment", [
             is(
               arrayWith([
                 expectedClaim(
-                  "it also fails",
-                  "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:24:11",
-                ),
-                expectedClaim(
                   "this is fun",
                   "./test/fixtures/behaviors/common/failing/failed.behavior.ts:12:13",
                 ),
                 expectedClaim(
                   "it fails",
                   "./test/fixtures/behaviors/common/failing/failed.behavior.ts:24:13",
+                ),
+                expectedClaim(
+                  "it also fails",
+                  "./test/fixtures/behaviors/common/failing/moreFailed.behavior.ts:24:11",
                 ),
               ]),
             ),

@@ -1,6 +1,6 @@
-import { behavior, Context, effect, example, fact, step } from "esbehavior"
-import { SpyImpl, spyOn } from "tinyspy"
-import { consoleLogger, cyan, Logger, LogLevel, red } from "../main/src/logger.js"
+import { behavior, type Context, effect, example, fact, step } from "esbehavior"
+import { type SpyImpl, spyOn } from "tinyspy"
+import { consoleLogger, cyan, type Logger, LogLevel, red } from "../dist/main/logger.js"
 import { arrayWith, arrayWithLength, equalTo, expect, is } from "great-expectations"
 
 const testableConsoleLogger: Context<TestConsoleLogger> = {

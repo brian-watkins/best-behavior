@@ -1,4 +1,4 @@
-import { behavior, Context, effect, example, fact } from "esbehavior"
+import { behavior, type Context, effect, example, fact } from "esbehavior"
 import { defined, expect, is } from "great-expectations"
 import { ViteModuleLoader, viteTranspiler } from "../dist/main/transpiler/viteTranspiler.js"
 

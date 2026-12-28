@@ -8,11 +8,11 @@ import {
   satisfying,
   stringContaining,
 } from "great-expectations"
-import { expectedBehavior, fileWithCoveredLines } from "./helpers/matchers.js"
+import { expectedBehavior, fileWithCoveredLines } from "./helpers/matchers.ts"
 import { ValidationRunResult } from "../dist/main/run.js"
-import { TestRunner, testRunnerContext, TestRunnerOptions } from "./helpers/TestRunner.js"
-import { ConfigurableExample } from "esbehavior"
-import { Presupposition } from "esbehavior"
+import { TestRunner, testRunnerContext, type TestRunnerOptions } from "./helpers/TestRunner.ts"
+import { type ConfigurableExample } from "esbehavior"
+import { type Presupposition } from "esbehavior"
 
 export default behavior("parallel validation", [
   ...commonExamples(),

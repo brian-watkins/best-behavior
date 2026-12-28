@@ -1,6 +1,6 @@
-import { behavior, effect, example, fact, step, use } from "esbehavior"
+import { behavior, effect, example, fact, step } from "esbehavior"
 import { expect, is, resolvesTo } from "great-expectations"
-import { browserContext } from "../../../../main/src/browser"
+import { browserContext } from "../../../../main/src/browser.js"
 
 export default behavior("useBrowser", [
   example(browserContext())

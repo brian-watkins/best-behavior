@@ -1,6 +1,6 @@
 import { behavior, effect, example, fact, step } from "esbehavior"
-import behaviorBehaviors from "./commonBehaviorBehaviors.js"
-import { testRunnerContext } from "./helpers/TestRunner.js"
+import behaviorBehaviors from "./commonBehaviorBehaviors.ts"
+import { testRunnerContext } from "./helpers/TestRunner.ts"
 import {
   arrayContaining,
   arrayWith,
@@ -13,7 +13,7 @@ import {
   satisfying,
   stringContaining,
 } from "great-expectations"
-import { fileWithCoverageSummary, fileWithCoveredLines } from "./helpers/matchers.js"
+import { fileWithCoverageSummary, fileWithCoveredLines } from "./helpers/matchers.ts"
 
 export default behavior("running behaviors in the local JS environment", [
   ...behaviorBehaviors({ browserGlob: undefined }),
@@ -204,25 +204,6 @@ export default behavior("running behaviors in the local JS environment", [
               context.reporter.invalidClaims,
               is(
                 arrayWith([
-                  objectWith({
-                    message: assignedWith<string>(
-                      satisfying([
-                        stringContaining("div.doFunStuff is not a function"),
-                        stringContaining(
-                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
-                        ),
-                        stringContaining("http://localhost", { times: 0 }),
-                      ]),
-                    ),
-                    stack: assignedWith(
-                      satisfying([
-                        stringContaining(
-                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
-                        ),
-                        stringContaining("http://localhost", { times: 0 }),
-                      ]),
-                    ),
-                  }),
                   objectWithProperty(
                     "stack",
                     assignedWith(
@@ -243,6 +224,25 @@ export default behavior("running behaviors in the local JS environment", [
                       ]),
                     ),
                   ),
+                  objectWith({
+                    message: assignedWith<string>(
+                      satisfying([
+                        stringContaining("div.doFunStuff is not a function"),
+                        stringContaining(
+                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
+                        ),
+                        stringContaining("http://localhost", { times: 0 }),
+                      ]),
+                    ),
+                    stack: assignedWith(
+                      satisfying([
+                        stringContaining(
+                          `${process.cwd()}/test/fixtures/behaviors/hybrid/displays/badDisplay.ts:8`,
+                        ),
+                        stringContaining("http://localhost", { times: 0 }),
+                      ]),
+                    ),
+                  }),
                 ]),
               ),
             )

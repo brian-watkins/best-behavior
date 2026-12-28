@@ -1,5 +1,5 @@
 import {
-  Matcher,
+  type Matcher,
   arrayWith,
   assignedWith,
   equalTo,
@@ -8,7 +8,7 @@ import {
   satisfying,
   stringContaining,
 } from "great-expectations"
-import { BehaviorOutput, ClaimOutput } from "./TestRunner.js"
+import { type BehaviorOutput, type ClaimOutput, type ExampleOutput } from "./TestRunner.ts"
 import MCR from "monocart-coverage-reports"
 import path from "node:path"
 
@@ -18,7 +18,7 @@ export function expectedBehavior(
 ): Matcher<BehaviorOutput> {
   return objectWith({
     description: equalTo(description),
-    examples: arrayWith(
+    examples: arrayWith<ExampleOutput>(
       exampleDescriptions.map((ed) => {
         return objectWithProperty("description", assignedWith(equalTo(ed)))
       }),
@@ -47,7 +47,7 @@ export function expectedClaim(description: string, location: string): Matcher<Cl
 
   return objectWith({
     description: assignedWith(equalTo(description)),
-    stack: assignedWith(
+    stack: assignedWith<string>(
       satisfying([
         stringContaining("http://localhost:", { times: 0 }),
         stringContaining(expandedPath),
