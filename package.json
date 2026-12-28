@@ -35,6 +35,7 @@
     "build:all": "npm run build:runner && npm run build:adapter",
     "dev": "./bin/index.js --behaviors './test/fixtures/**/valid/*.behavior.ts' --runInBrowser '**/browser/**/*'",
     "lint": "oxlint",
+    "prepare": "git config core.hooksPath .githooks || true",
     "test": "npm run build:all && node --enable-source-maps ./test/runner.ts",
     "test:build": "npm run build:all && tsc --noEmit -p test",
     "format:check": "oxfmt --check",

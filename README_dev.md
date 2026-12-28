@@ -9,6 +9,11 @@ $ npm run test
 This will (incrementally) build the runner and the adapters and then run the test suite against the
 built output.
 
+### Commit hook
+
+A pre-commit hook runs `npm run format:check` and `npm run lint`. It lives in `.githooks` and is
+enabled automatically by `npm install`.
+
 ## When making a notable change that should appear in the Changelog
 
 ```
