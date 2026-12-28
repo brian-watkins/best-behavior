@@ -2,7 +2,6 @@ import url from "node:url"
 import { BrowserContext, Page } from "playwright"
 import { CoverageContext, CoverageProvider } from "../coverage/coverageProvider.js"
 import { Logger } from "../logger.js"
-import { V8CoverageData } from "../coverage/coverageReporter.js"
 import { PlaywrightBrowser, PlaywrightBrowserContextGenerator } from "./playwrightBrowser.js"
 import { LocalServerContext } from "../localServer/context.js"
 
@@ -88,19 +87,7 @@ export class PreparedBrowser implements CoverageProvider {
             //@ts-ignore
             const val = target[prop]
             if (typeof val === "function") {
-              return (...args: Array<any>) => {
-                try {
-                  const result = val.apply(target, args)
-                  if (result instanceof Promise) {
-                    return result.catch((err: any) => {
-                      throw errorWithCorrectedStack(localServer, err)
-                    })
-                  }
-                  return result
-                } catch (err: any) {
-                  throw errorWithCorrectedStack(localServer, err)
-                }
-              }
+              return withCorrectedErrors(localServer, target, val)
             } else {
               return val
             }
@@ -143,6 +130,26 @@ export function decoratePage(page: Page, decorators: Array<PageDecorator>): Page
     decoratedPage = decorator.decorate(decoratedPage)
   }
   return decoratedPage
+}
+
+function withCorrectedErrors(
+  localServer: LocalServerContext,
+  target: Page,
+  fn: (...args: Array<any>) => any,
+): (...args: Array<any>) => any {
+  return (...args) => {
+    try {
+      const result = fn.apply(target, args)
+      if (result instanceof Promise) {
+        return result.catch((err: any) => {
+          throw errorWithCorrectedStack(localServer, err)
+        })
+      }
+      return result
+    } catch (err: any) {
+      throw errorWithCorrectedStack(localServer, err)
+    }
+  }
 }
 
 function errorWithCorrectedStack(localServer: LocalServerContext, error: Error): Error {

@@ -47,6 +47,7 @@ export class BrowserBehaviorContext {
           case BehaviorErrorCode.NOT_A_BEHAVIOR:
             throw new NotABehaviorError(metadata.path)
         }
+        break
       case "ok":
         return (b: BehaviorOptions) => {
           b.validationMode = data.validationMode

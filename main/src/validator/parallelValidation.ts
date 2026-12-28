@@ -79,7 +79,7 @@ export class ParallelValidation implements ValidationManager {
         this.pool.abortQueuedTasks()
       }
       result = taskResult.validationResult
-    } catch (err) {
+    } catch {
       result = validationCompleted(emptySummary())
     }
 

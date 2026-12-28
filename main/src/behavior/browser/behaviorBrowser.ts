@@ -30,6 +30,7 @@ export class BehaviorBrowser extends PreparedBrowser {
     const context = await super.getContext()
 
     context.exposeBinding("__bb_pageBinding", ({ page }, ...args) => {
+      // oxlint-disable-next-line no-eval
       const pageFunction = eval(args[0])
       return pageFunction(page, args[1])
     })

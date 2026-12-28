@@ -18,7 +18,7 @@ export function isConfigurableBehaviorLike(potentialBehavior: any): boolean {
         : potentialBehavior
 
     return Object.hasOwn(behavior, "description") && Object.hasOwn(behavior, "examples")
-  } catch (err) {
+  } catch {
     return false
   }
 }

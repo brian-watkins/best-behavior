@@ -5,10 +5,10 @@ declare let window: BehaviorBrowserWindow
 
 // this needs to just handle stuff from the example
 export class AdapterReporter implements Reporter {
-  start(orderDescription: string): void {}
-  end(summary: Summary): void {}
-  terminate(error: Failure): void {}
-  startBehavior(description: string): void {}
+  start(_: string): void {}
+  end(_: Summary): void {}
+  terminate(_: Failure): void {}
+  startBehavior(_: string): void {}
   endBehavior(): void {}
   startExample(description?: string | undefined): void {
     window.__bb_startExample(description)

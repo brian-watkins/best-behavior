@@ -41,31 +41,31 @@ export interface Configuration {
 export async function getConfiguration(runOptions: ValidationRunOptions): Promise<Configuration> {
   const configFile = await loadConfigFile(runOptions.configFile)
 
-  const logger = configFile?.logger ?? consoleLogger()
+  const logger = configFile.logger ?? consoleLogger()
 
-  const collectCoverage = runOptions.collectCoverage ?? configFile?.collectCoverage ?? false
+  const collectCoverage = runOptions.collectCoverage ?? configFile.collectCoverage ?? false
 
-  const orderType = runOptions.orderType ?? configFile?.orderType
+  const orderType = runOptions.orderType ?? configFile.orderType
 
   return {
     configFile: runOptions.configFile,
-    browserGenerator: configFile?.browser,
-    browserContextGenerator: configFile?.browserContext,
-    behaviorGlobs: runOptions.behaviorGlobs ?? configFile?.behaviorGlobs,
-    browserBehaviors: runOptions.browserBehaviors ?? configFile?.browserBehaviors,
+    browserGenerator: configFile.browser,
+    browserContextGenerator: configFile.browserContext,
+    behaviorGlobs: runOptions.behaviorGlobs ?? configFile.behaviorGlobs,
+    browserBehaviors: runOptions.browserBehaviors ?? configFile.browserBehaviors,
     behaviorFilter: runOptions.behaviorFilter,
-    context: configFile?.context,
-    parallel: runOptions.parallel ?? configFile?.parallel ?? false,
+    context: configFile.context,
+    parallel: runOptions.parallel ?? configFile.parallel ?? false,
     runPickedOnly: runOptions.runPickedOnly ?? false,
-    failFast: runOptions.failFast ?? configFile?.failFast ?? false,
+    failFast: runOptions.failFast ?? configFile.failFast ?? false,
     showBrowser: runOptions.showBrowser ?? false,
-    viteConfig: runOptions.viteConfig ?? configFile?.viteConfig,
+    viteConfig: runOptions.viteConfig ?? configFile.viteConfig,
     coverageManager: getCoverageManager(
       collectCoverage,
-      configFile?.coverageReporter,
-      configFile?.coverageProvider,
+      configFile.coverageReporter,
+      configFile.coverageProvider,
     ),
-    reporter: configFile?.reporter ?? defaultReporter(logger),
+    reporter: configFile.reporter ?? defaultReporter(logger),
     orderType,
     orderProvider: getOrderProvider(orderType),
     logger,

@@ -33,11 +33,9 @@ export function browserContext(
   }
 }
 
-interface CustomGlobalThis extends Global {
-  __best_behavior_instrument_context: TestInstrumentContext | undefined
+declare global {
+  var __best_behavior_instrument_context: TestInstrumentContext | undefined
 }
-
-declare let globalThis: CustomGlobalThis
 
 export interface TestInstrumentContext {
   localBrowser: LocalBrowser

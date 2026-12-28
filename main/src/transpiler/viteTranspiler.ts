@@ -71,11 +71,9 @@ class ViteTranspiler implements Transpiler {
   }
 }
 
-interface CustomGlobalThis extends Global {
-  __best_behavior_transpiler: ViteTranspiler | undefined
+declare global {
+  var __best_behavior_transpiler: ViteTranspiler | undefined
 }
-
-declare let globalThis: CustomGlobalThis
 
 if (globalThis.__best_behavior_transpiler === undefined) {
   globalThis.__best_behavior_transpiler = new ViteTranspiler()

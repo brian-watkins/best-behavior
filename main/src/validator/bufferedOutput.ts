@@ -131,49 +131,55 @@ export class BufferedOutput implements Reporter, Logger {
 export function applyActions(reporter: Reporter, logger: Logger, actions: Array<OutputAction>) {
   for (const action of actions) {
     switch (action.type) {
-      case "reporter": {
-        switch (action.method) {
-          case ReporterMethod.START_BEHAVIOR:
-            reporter.startBehavior(action.args)
-            break
-          case ReporterMethod.END_BEHAVIOR:
-            reporter.endBehavior()
-            break
-          case ReporterMethod.START_EXAMPLE:
-            reporter.startExample(action.args)
-            break
-          case ReporterMethod.END_EXAMPLE:
-            reporter.endExample()
-            break
-          case ReporterMethod.START_SCRIPT:
-            reporter.startScript(action.args)
-            break
-          case ReporterMethod.END_SCRIPT:
-            reporter.endScript()
-            break
-          case ReporterMethod.RECORD_PRESUPPOSITION:
-            reporter.recordPresupposition(action.args)
-            break
-          case ReporterMethod.RECORD_ACTION:
-            reporter.recordAction(action.args)
-            break
-          case ReporterMethod.RECORD_OBSERVATION:
-            reporter.recordObservation(action.args)
-            break
-        }
+      case "reporter":
+        applyReporterAction(reporter, action)
         break
-      }
-      case "log": {
-        switch (action.level) {
-          case LogLevel.INFO:
-            logger.info(action.message, action.source)
-            break
-          case LogLevel.ERROR:
-            logger.error(action.message, action.source)
-            break
-        }
+      case "log":
+        applyLogAction(logger, action)
         break
-      }
     }
+  }
+}
+
+function applyReporterAction(reporter: Reporter, action: ReporterAction) {
+  switch (action.method) {
+    case ReporterMethod.START_BEHAVIOR:
+      reporter.startBehavior(action.args)
+      break
+    case ReporterMethod.END_BEHAVIOR:
+      reporter.endBehavior()
+      break
+    case ReporterMethod.START_EXAMPLE:
+      reporter.startExample(action.args)
+      break
+    case ReporterMethod.END_EXAMPLE:
+      reporter.endExample()
+      break
+    case ReporterMethod.START_SCRIPT:
+      reporter.startScript(action.args)
+      break
+    case ReporterMethod.END_SCRIPT:
+      reporter.endScript()
+      break
+    case ReporterMethod.RECORD_PRESUPPOSITION:
+      reporter.recordPresupposition(action.args)
+      break
+    case ReporterMethod.RECORD_ACTION:
+      reporter.recordAction(action.args)
+      break
+    case ReporterMethod.RECORD_OBSERVATION:
+      reporter.recordObservation(action.args)
+      break
+  }
+}
+
+function applyLogAction(logger: Logger, action: LogAction) {
+  switch (action.level) {
+    case LogLevel.INFO:
+      logger.info(action.message, action.source)
+      break
+    case LogLevel.ERROR:
+      logger.error(action.message, action.source)
+      break
   }
 }

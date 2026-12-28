@@ -27,11 +27,9 @@ const lilconfigOptions: Options = {
 
 const configFetcher = lilconfig("best", lilconfigOptions)
 
-export async function loadConfigFile(
-  path: string | undefined,
-): Promise<BestBehaviorConfig | undefined> {
+export async function loadConfigFile(path: string | undefined): Promise<BestBehaviorConfig> {
   const configResult =
     path !== undefined ? await configFetcher.load(path) : await configFetcher.search()
 
-  return configResult?.config?.default
+  return configResult?.config?.default ?? {}
 }

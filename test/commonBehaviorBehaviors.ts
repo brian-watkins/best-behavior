@@ -10,7 +10,6 @@ import {
   objectWithProperty,
   satisfying,
   stringContaining,
-  valueWhere,
 } from "great-expectations"
 import {
   expectedBehavior,

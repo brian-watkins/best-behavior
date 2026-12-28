@@ -1,10 +1,8 @@
 import { Context } from "esbehavior"
 
-interface GlobalThisWithGlobalContext extends Global {
-  __best_behavior_global_context: GlobalContext | undefined
+declare global {
+  var __best_behavior_global_context: GlobalContext | undefined
 }
-
-declare let globalThis: GlobalThisWithGlobalContext
 
 export interface GlobalContext {
   value: any

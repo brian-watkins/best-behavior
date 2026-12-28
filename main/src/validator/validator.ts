@@ -2,7 +2,6 @@ import url from "node:url"
 import { runBehavior, ValidationStatus } from "esbehavior"
 import { BehaviorMetadata } from "../behavior/behaviorMetadata.js"
 import { PlaywrightBrowser } from "../browser/playwrightBrowser.js"
-import { ValidationRunOptions } from "../run.js"
 import { Configuration } from "../config/configuration.js"
 import { LocalBrowser } from "../browser/localBrowser.js"
 import { BehaviorBrowser } from "../behavior/browser/behaviorBrowser.js"
@@ -18,11 +17,6 @@ import {
 import { NodeCoverageProvider } from "../coverage/nodeCoverageProvider.js"
 import { provideGlobalContext } from "../globalContext.js"
 import { provideLocalBrowser } from "../browser/browserContext.js"
-
-export interface ValidatorConfig extends ValidationRunOptions {
-  localServerHost: string
-  localServerRoot: string
-}
 
 export class Validator {
   private behaviorFactory!: BehaviorFactory
